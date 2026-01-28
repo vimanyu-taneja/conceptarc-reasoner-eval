@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "HorizontalVertical10",
+  "pass_num": 1,
+  "concept": "HorizontalVertical",
+  "score": 8,
+  "justification": "The model demonstrates strong understanding of the HorizontalVertical concept by explicitly identifying that 'each row has constant color' in Example 1 (horizontal constancy) versus 'each column has constant color' in Example 2 (vertical constancy). The model correctly articulates the core insight: 'if each row in the block has constant color... then the block has horizontal constancy, and we add a vertical line of 8s on the rightmost column' and conversely for vertical constancy. The reasoning trace shows systematic analysis of the pattern orientation and clear application of this concept to all three test inputs, correctly determining which edge (right column for horizontal, top row for vertical) receives the line of 8s.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model demonstrates strong understanding of the HorizontalVertical concept by explicitly identifying that 'each row has constant color' in Example 1 (horizontal constancy) versus 'each column has constant color' in Example 2 (vertical constancy). The model correctly articulates the core insight: 'if each row in the block has constant color... then the block has horizontal constancy, and we add a vertical line of 8s on the rightmost column' and conversely for vertical constancy. The reasoning trace shows systematic analysis of the pattern orientation and clear application of this concept to all three test inputs, correctly determining which edge (right column for horizontal, top row for vertical) receives the line of 8s.\"\n}\n```",
+  "source_solver_output": "results/solves/HorizontalVertical10__pass_01.json",
+  "error": false,
+  "error_message": null
+}

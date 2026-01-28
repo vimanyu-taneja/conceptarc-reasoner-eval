@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "CompleteShape3",
+  "pass_num": 1,
+  "concept": "CompleteShape",
+  "score": 9,
+  "justification": "The model demonstrates strong understanding of the CompleteShape concept by explicitly identifying the core rule: 'For the unique non-zero color, compute its minimal bounding rectangle (the smallest rectangle that contains all cells of that color), then draw the border (perimeter) of that rectangle with that color, and set everything else to 0 (background).' The reasoning clearly articulates finding the bounding box bounds ('min row, max row, min col, max col') and correctly applies this to all three test cases by systematically locating all cells of the target color, computing their extremal coordinates, and drawing only the rectangular border. The only minor gap is that the model doesn't explicitly mention 'completing' or 'making symmetric' as framed in the concept description, though the application\u2014filling in missing parts to form a complete rectangular outline\u2014accomplishes exactly that goal.",
+  "raw_response": "```json\n{\n  \"score\": 9,\n  \"justification\": \"The model demonstrates strong understanding of the CompleteShape concept by explicitly identifying the core rule: 'For the unique non-zero color, compute its minimal bounding rectangle (the smallest rectangle that contains all cells of that color), then draw the border (perimeter) of that rectangle with that color, and set everything else to 0 (background).' The reasoning clearly articulates finding the bounding box bounds ('min row, max row, min col, max col') and correctly applies this to all three test cases by systematically locating all cells of the target color, computing their extremal coordinates, and drawing only the rectangular border. The only minor gap is that the model doesn't explicitly mention 'completing' or 'making symmetric' as framed in the concept description, though the application\u2014filling in missing parts to form a complete rectangular outline\u2014accomplishes exactly that goal.\"\n}\n```",
+  "source_solver_output": "results/solves/CompleteShape3__pass_01.json",
+  "error": false,
+  "error_message": null
+}

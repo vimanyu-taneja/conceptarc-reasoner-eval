@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "InsideOutside9",
+  "pass_num": 1,
+  "concept": "InsideOutside",
+  "score": 8,
+  "justification": "The model demonstrates strong understanding of the InsideOutside concept by correctly identifying that \"only the 4's that are strictly between the two vertical lines of 2's\" should be kept in Example 1, and extending this to horizontal lines in Example 2 where \"a point is kept if it lies strictly between the two lines (in the perpendicular direction) and also within the extent of those lines (in the parallel direction).\" The model systematically develops and applies a general rule across all test inputs, even correctly handling the diagonal case in Test Input 2 by recognizing that \"two diagonal lines of 2's\" could define the region. However, there is some minor uncertainty in determining exactly which lines to select when multiple exist, though the model resolves this reasonably by choosing the lines with the highest point count.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model demonstrates strong understanding of the InsideOutside concept by correctly identifying that \\\"only the 4's that are strictly between the two vertical lines of 2's\\\" should be kept in Example 1, and extending this to horizontal lines in Example 2 where \\\"a point is kept if it lies strictly between the two lines (in the perpendicular direction) and also within the extent of those lines (in the parallel direction).\\\" The model systematically develops and applies a general rule across all test inputs, even correctly handling the diagonal case in Test Input 2 by recognizing that \\\"two diagonal lines of 2's\\\" could define the region. However, there is some minor uncertainty in determining exactly which lines to select when multiple exist, though the model resolves this reasonably by choosing the lines with the highest point count.\"\n}\n```",
+  "source_solver_output": "results/solves/InsideOutside9__pass_01.json",
+  "error": false,
+  "error_message": null
+}

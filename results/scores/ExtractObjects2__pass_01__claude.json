@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "ExtractObjects2",
+  "pass_num": 1,
+  "concept": "ExtractObjects",
+  "score": 8,
+  "justification": "The model demonstrates strong understanding of the ExtractObjects concept by correctly identifying that the task involves 'find the color that appears in a localized region' and systematically computing 'the bounding box of all cells with that color.' The reasoning clearly articulates the core concept: 'Within the bounding box, set object color cells to that color, and all other cells to 0,' and applies this consistently across all three training examples and test cases. The analysis shows explicit recognition that 'the output extracts that object in its bounding box, with the object's color preserved and everything else set to 0,' which accurately captures the ExtractObjects concept.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model demonstrates strong understanding of the ExtractObjects concept by correctly identifying that the task involves 'find the color that appears in a localized region' and systematically computing 'the bounding box of all cells with that color.' The reasoning clearly articulates the core concept: 'Within the bounding box, set object color cells to that color, and all other cells to 0,' and applies this consistently across all three training examples and test cases. The analysis shows explicit recognition that 'the output extracts that object in its bounding box, with the object's color preserved and everything else set to 0,' which accurately captures the ExtractObjects concept.\"\n}\n```",
+  "source_solver_output": "results/solves/ExtractObjects2__pass_01.json",
+  "error": false,
+  "error_message": null
+}

@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "HorizontalVertical1",
+  "pass_num": 1,
+  "concept": "HorizontalVertical",
+  "score": 8,
+  "justification": "The model demonstrates strong understanding of the HorizontalVertical concept by explicitly identifying and analyzing the orientation of interior regions within hollow rectangles. The reasoning states: 'If the interior's width is greater than its height, fill with color 7. If the height is greater than width, fill with color 3,' and systematically applies this rule: 'for a hollow rectangle, if the interior's width is greater than its height... width > height -> filled with 7' and 'height > width -> filled with 3.' The model correctly distinguishes vertical (height > width) versus horizontal (width > height) orientations across multiple test cases and applies appropriate fill colors accordingly, showing clear grasp of the landscape/portrait concept.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model demonstrates strong understanding of the HorizontalVertical concept by explicitly identifying and analyzing the orientation of interior regions within hollow rectangles. The reasoning states: 'If the interior's width is greater than its height, fill with color 7. If the height is greater than width, fill with color 3,' and systematically applies this rule: 'for a hollow rectangle, if the interior's width is greater than its height... width > height -> filled with 7' and 'height > width -> filled with 3.' The model correctly distinguishes vertical (height > width) versus horizontal (width > height) orientations across multiple test cases and applies appropriate fill colors accordingly, showing clear grasp of the landscape/portrait concept.\"\n}\n```",
+  "source_solver_output": "results/solves/HorizontalVertical1__pass_01.json",
+  "error": false,
+  "error_message": null
+}

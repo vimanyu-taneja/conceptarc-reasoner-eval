@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "Copy10",
+  "pass_num": 1,
+  "concept": "Copy",
+  "score": 8,
+  "justification": "The model demonstrates strong conceptual understanding of the 'Copy' concept by clearly identifying that 'For each such matching F component, compute its bounding box. Then, for each border pixel offset (dr, dc) computed from the template, add a B pixel at...' This shows explicit recognition that objects with specific patterns are duplicated with their transformations (borders) applied. The reasoning correctly applies the concept across all three test inputs by extracting template patterns and replicating them around matching cores. However, there are minor gaps in explaining how to automatically determine which pixels belong to the border when they're disconnected, which slightly weakens the conceptual clarity despite the correct application.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model demonstrates strong conceptual understanding of the 'Copy' concept by clearly identifying that 'For each such matching F component, compute its bounding box. Then, for each border pixel offset (dr, dc) computed from the template, add a B pixel at...' This shows explicit recognition that objects with specific patterns are duplicated with their transformations (borders) applied. The reasoning correctly applies the concept across all three test inputs by extracting template patterns and replicating them around matching cores. However, there are minor gaps in explaining how to automatically determine which pixels belong to the border when they're disconnected, which slightly weakens the conceptual clarity despite the correct application.\"\n}\n```",
+  "source_solver_output": "results/solves/Copy10__pass_01.json",
+  "error": false,
+  "error_message": null
+}

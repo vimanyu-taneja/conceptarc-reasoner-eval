@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "MoveToBoundary1",
+  "pass_num": 1,
+  "concept": "MoveToBoundary",
+  "score": 8,
+  "justification": "The model demonstrates strong understanding of the MoveToBoundary concept. It explicitly identifies that 'the shape moves towards the barrier until it comes into contact with it' and correctly recognizes that 'the barrier is a line of 2s that is either a full row or full column.' The model systematically applies this concept across all test cases, computing the precise shift amounts needed ('shift right by 1' for tests 1-2, moving each cell to row7 for test 3) and verifies that components become adjacent to barriers without overlapping them. However, there are minor uncertainties about edge cases (e.g., 'what if two components want to move to the same cell?') that prevent a perfect score, though these don't affect the final outputs.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model demonstrates strong understanding of the MoveToBoundary concept. It explicitly identifies that 'the shape moves towards the barrier until it comes into contact with it' and correctly recognizes that 'the barrier is a line of 2s that is either a full row or full column.' The model systematically applies this concept across all test cases, computing the precise shift amounts needed ('shift right by 1' for tests 1-2, moving each cell to row7 for test 3) and verifies that components become adjacent to barriers without overlapping them. However, there are minor uncertainties about edge cases (e.g., 'what if two components want to move to the same cell?') that prevent a perfect score, though these don't affect the final outputs.\"\n}\n```",
+  "source_solver_output": "results/solves/MoveToBoundary1__pass_01.json",
+  "error": false,
+  "error_message": null
+}

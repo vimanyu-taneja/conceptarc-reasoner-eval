@@ -1,0 +1,18 @@
+{
+    "AboveBelow": "Identify and manipulate objects based on their vertical position relative to a horizontal dividing line.",
+    "Center": "Find or mark the center point of shapes or the grid.",
+    "CleanUp": "Remove noise, artifacts, or incomplete patterns from the grid while preserving the main structure or complete shapes.",
+    "CompleteShape": "Fill in missing parts of partially drawn shapes to make them complete and symmetric.",
+    "Copy": "Duplicate objects or patterns from one location to another within the grid, potentially with transformations.",
+    "Count": "Count objects, cells, or patterns and represent the count visually, often by filling cells or creating output grids sized by the count.",
+    "ExtendToBoundary": "Extend lines, shapes, or patterns until they reach the edge of the grid or another boundary.",
+    "ExtractObjects": "Identify and isolate distinct objects from the input grid, potentially outputting them separately or in a specific arrangement.",
+    "FilledNotFilled": "Distinguish between filled (solid) and unfilled (hollow) shapes.",
+    "HorizontalVertical": "Distinguish between horizontal (landscape) and vertical (portrait) lines, patterns, or orientations.",
+    "InsideOutside": "Distinguish between regions inside enclosed shapes versus regions outside, applying different rules to each.",
+    "MoveToBoundary": "Move objects from their current position to a boundary edge of the grid or another boundary.",
+    "Order": "Arrange objects in a specific order based on size, position, color, or other properties.",
+    "SameDifferent": "Identify objects that are the same or different from each other and apply transformations based on this classification.",
+    "TopBottom2D": "See the grid as a flat object. Reason about how top and bottom parts and shapes interact or hide each other from one side.",
+    "TopBottom3D": "See the grid as objects with depth. Decide what is in front, behind or hidden when shapes interact from a 3D perspective."
+}

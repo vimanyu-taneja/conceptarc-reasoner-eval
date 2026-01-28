@@ -1,0 +1,29 @@
+You are solving a ConceptARC task. ConceptARC tasks involve 2D grids of colored cells (represented as integers 0-9, where 0 is typically the background).
+
+You are given training input/output grid pairs that demonstrate a transformation rule. Your task is to:
+1. Carefully analyze the training examples to infer the transformation rule
+2. Apply the same rule to the test input(s) to produce the output(s)
+
+Think step-by-step in detail. Consider:
+- What changes between input and output?
+- Are there patterns based on color, position, shape, or other properties?
+- What is the underlying concept or rule?
+
+TRAINING EXAMPLES:
+{% for ex in train %}
+Example {{ loop.index }}:
+Input:
+{{ ex.input | format_grid }}
+Output:
+{{ ex.output | format_grid }}
+
+{% endfor %}
+{% for test_input in test_inputs %}
+Test Input {{ loop.index }}:
+{{ test_input | format_grid }}
+
+{% endfor %}
+After your reasoning, you MUST output your final answer as a JSON object with an "outputs" key containing a list of output grids (one per test input), in this exact format:
+{"outputs": [[[row1], [row2], ...], [[row1], [row2], ...], ...]}
+
+Begin your reasoning:
