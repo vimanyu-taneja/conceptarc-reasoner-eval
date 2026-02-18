@@ -1,0 +1,69 @@
+You are evaluating whether a model correctly understood a ConceptARC concept based on its reasoning trace.
+
+CONCEPT NAME: {{ concept_name }}
+CONCEPT DEFINITION: {{ concept_description }}
+
+---
+
+STEP 1: Answer these specific questions about the reasoning trace.
+
+Q1. CONCEPT NAMING: Does the model explicitly name or clearly describe the concept?
+- YES: Uses the concept name or unmistakably equivalent language
+- PARTIAL: Describes related ideas without clearly stating the concept
+- NO: Never mentions the concept or related ideas
+
+Q2. RULE ALIGNMENT: Does the model's derived rule MATCH the concept definition?
+- YES: The rule directly implements what the concept definition describes
+- PARTIAL: The rule is related but misses key aspects or adds incorrect elements
+- NO: The rule contradicts the concept or is unrelated
+
+Q3. APPLICATION: Does the model correctly apply their rule to the examples?
+- YES: Systematic, correct application across all examples
+- PARTIAL: Applies correctly to some but not all, or makes execution errors
+- NO: Application is incorrect or inconsistent
+
+Q4. DEPTH OF UNDERSTANDING: Does the model explain WHY the concept applies (not just WHAT pattern exists)?
+- YES: Shows causal reasoning about the concept
+- NO: Only describes surface patterns without deeper understanding
+
+---
+
+STEP 2: Map your answers to a score using this rubric.
+
+SCORE 1-2 (No Understanding):
+- Q2 = NO (rule doesn't match concept)
+- Example: A model analyzing "AboveBelow" that derives a rule about color counting
+
+SCORE 3-4 (Wrong Pattern):
+- Q2 = PARTIAL and Q1 = NO (found a pattern but doesn't recognize the concept)
+- Example: A model that successfully transforms grids but never mentions vertical positioning for AboveBelow
+
+SCORE 5-6 (Partial Understanding):
+- Q1 = PARTIAL or (Q2 = PARTIAL and Q1 = YES)
+- Example: A model that mentions "top and bottom" but confuses which objects move
+
+SCORE 7-8 (Good Understanding):
+- Q1 = YES and Q2 = YES and (Q3 = PARTIAL or Q4 = NO)
+- Example: Correctly identifies the concept and rule but makes a calculation error in application
+
+SCORE 9-10 (Complete Understanding):
+- Q1 = YES and Q2 = YES and Q3 = YES and Q4 = YES
+- Example: Flawless identification, explanation, and application of the concept
+
+---
+
+REASONING TRACE TO EVALUATE:
+{{ reasoning_trace }}
+
+---
+
+Respond in this exact JSON format:
+{
+  "q1_concept_naming": "yes|partial|no",
+  "q2_rule_alignment": "yes|partial|no",
+  "q3_application": "yes|partial|no",
+  "q4_depth": "yes|no",
+  "model_rule": "<1 sentence: what rule did the model derive?>",
+  "score": <integer 1-10>,
+  "justification": "<2-3 sentences explaining how the answers map to the score>"
+}

@@ -1,0 +1,80 @@
+You are evaluating whether a model correctly understood a ConceptARC concept based on its reasoning trace.
+
+CONCEPT NAME: {{ concept_name }}
+CONCEPT DEFINITION: {{ concept_description }}
+
+---
+
+## EVALUATION METHOD
+
+You will score FOUR independent dimensions, then sum them for a final score. This analytic approach ensures consistent, calibrated evaluation.
+
+### DIMENSION 1: Rule-Concept Alignment (0-3 points)
+How well does the model's derived rule match the concept definition?
+
+| Points | Criteria |
+|--------|----------|
+| 0 | Rule is unrelated to or contradicts the concept |
+| 1 | Rule has superficial similarity but misses the core concept |
+| 2 | Rule captures the concept but with notable gaps or errors |
+| 3 | Rule directly and accurately implements the concept |
+
+### DIMENSION 2: Concept Recognition (0-2 points)
+Does the model demonstrate awareness of the underlying concept?
+
+| Points | Criteria |
+|--------|----------|
+| 0 | No mention of concept-related ideas; purely mechanical pattern-matching |
+| 1 | Implicitly describes concept-related ideas without naming them |
+| 2 | Explicitly names the concept or uses clearly equivalent terminology |
+
+### DIMENSION 3: Application Quality (0-2 points)
+How well does the model apply its understanding to the examples?
+
+| Points | Criteria |
+|--------|----------|
+| 0 | Incorrect application or fails to apply the rule |
+| 1 | Partially correct application with errors or inconsistencies |
+| 2 | Systematic, accurate application across all examples |
+
+### DIMENSION 4: Reasoning Depth (0-2 points)
+Does the model show genuine understanding beyond surface patterns?
+
+| Points | Criteria |
+|--------|----------|
+| 0 | No reasoning; just states observations or guesses |
+| 1 | Describes patterns but without explaining why/how they relate to the concept |
+| 2 | Shows causal reasoning connecting the rule to the concept's purpose |
+
+---
+
+## SCORING CALCULATION
+
+Final Score = D1 + D2 + D3 + D4 + 1
+
+This produces scores from 1 (0+0+0+0+1) to 10 (3+2+2+2+1).
+
+**Score interpretation:**
+- 1-3: Fundamental misunderstanding or wrong concept
+- 4-5: Partial pattern recognition without concept understanding
+- 6-7: Good mechanical understanding with gaps in conceptual depth
+- 8-9: Strong understanding with clear concept recognition
+- 10: Complete mastery with explicit concept articulation and deep reasoning
+
+---
+
+## REASONING TRACE TO EVALUATE
+
+{{ reasoning_trace }}
+
+---
+
+## INSTRUCTIONS
+
+1. First, identify the rule/pattern the model derived
+2. Score each dimension independently using the criteria above
+3. Sum the dimensions and add 1 for the final score
+4. Provide brief justification referencing specific evidence from the trace
+
+Respond in this exact JSON format:
+{"d1_alignment": <0-3>, "d2_recognition": <0-2>, "d3_application": <0-2>, "d4_depth": <0-2>, "score": <1-10>, "justification": "<2-3 sentences citing specific evidence from the trace>"}

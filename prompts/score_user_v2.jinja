@@ -1,0 +1,39 @@
+You are evaluating whether a model correctly understood a ConceptARC concept based on its reasoning trace.
+
+CONCEPT NAME: {{ concept_name }}
+
+CONCEPT DEFINITION: {{ concept_description }}
+
+Your task: Determine if the model's reasoning demonstrates genuine understanding of THIS SPECIFIC concept, not just any plausible-sounding rule.
+
+CRITICAL EVALUATION CRITERIA:
+
+1. CONCEPT ALIGNMENT (Most Important): Does the model's inferred rule MATCH the concept definition above?
+   - A model that articulates a clear rule that does NOT match the concept should score LOW (1-4)
+   - A model that identifies the correct concept but explains it poorly should score HIGHER than one that articulates the wrong concept clearly
+
+2. RED FLAGS for low scores:
+   - Model finds a pattern that works but doesn't relate to the concept definition
+   - Model's rule contradicts the concept (e.g., horizontal rule for a vertical concept)
+   - Model never mentions key terms from the concept definition
+   - Model is confident about a rule that doesn't match the concept
+
+3. GREEN FLAGS for high scores:
+   - Model explicitly identifies the concept or uses equivalent language
+   - Model's rule directly implements what the concept definition describes
+   - Model shows understanding of WHY the concept applies, not just WHAT pattern exists
+
+SCORING SCALE:
+- 1-2: Model's rule is unrelated to or contradicts the concept definition
+- 3-4: Model found a working pattern but shows no understanding of the actual concept
+- 5-6: Model partially identifies the concept but misses key aspects
+- 7-8: Model correctly identifies and applies the concept with minor gaps
+- 9-10: Model demonstrates complete understanding matching the concept definition
+
+REASONING TRACE TO EVALUATE:
+{{ reasoning_trace }}
+
+Based on the criteria above, evaluate this reasoning trace. First, identify what rule/pattern the model derived. Then, compare it to the concept definition. Finally, assign a score.
+
+Respond in this exact JSON format:
+{"score": <integer 1-10>, "model_rule": "<1 sentence summary of the rule the model derived>", "concept_match": "<does this match the concept definition? yes/partial/no>", "justification": "<2-3 sentences explaining your score>"}

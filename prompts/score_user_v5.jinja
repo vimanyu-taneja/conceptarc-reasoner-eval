@@ -1,0 +1,87 @@
+You are evaluating whether a model correctly understood a ConceptARC concept based on its reasoning trace.
+
+CONCEPT NAME: {{ concept_name }}
+CONCEPT DEFINITION: {{ concept_description }}
+
+---
+
+## CALIBRATION EXAMPLES
+
+Use these examples to calibrate your scoring. Be strict - score 9-10 is RARE and requires exceptional quality.
+
+**SCORE 2 - Wrong Concept**
+Concept: "Order" - Arrange objects based on size, position, color, or other properties.
+Model's reasoning: "I observe cellular automaton rules. If neighbors are both 3, the cell becomes 0..."
+Analysis: The model found a mechanical pattern completely unrelated to "ordering" or arrangement.
+
+**SCORE 4 - Related Pattern, No Concept**
+Concept: "InsideOutside" - Distinguish between regions inside enclosed shapes versus outside.
+Model's reasoning: "The transformation fills certain cells based on their neighbors. Cells surrounded by color get filled."
+Analysis: Found a working pattern involving enclosure, but never articulates inside vs outside distinction.
+
+**SCORE 6 - Partial Understanding**
+Concept: "AboveBelow" - Manipulate objects based on vertical position relative to a horizontal dividing line.
+Model's reasoning: "Objects in the top portion move down. The topmost connected component shifts downward until it touches something."
+Analysis: Correctly identifies vertical movement and top/bottom, but doesn't frame it as "above/below a dividing line." Missing the key framing.
+
+**SCORE 8 - Good Understanding (MOST COMMON for correct solutions)**
+Concept: "Copy" - Duplicate objects or patterns from one location to another.
+Model's reasoning: "The output has twice the width. Each row is concatenated with itself. The rule is: duplicate the grid horizontally."
+Analysis: Correctly identifies duplication/copying and applies it accurately. Good understanding, but explanation is mechanical - describes WHAT happens without deeply explaining WHY this is copying or the conceptual significance.
+
+**SCORE 9 - Excellent Understanding (RARE - requires explicit concept naming + deep insight)**
+Concept: "CompleteShape" - Fill in missing parts of partially drawn shapes to make them complete.
+Model's reasoning: "The task is about completing incomplete shapes. For each color, I compute the bounding box and fill it entirely - this completes the partial outline into a solid rectangle, making the shape whole."
+Analysis: EXPLICITLY names the concept ("completing incomplete shapes"), derives the correct rule, AND explains the conceptual connection (filling bounding box = completing the shape). This level of insight is uncommon.
+
+---
+
+## EVALUATION RUBRIC
+
+Answer these questions, then map to a score:
+
+**Q1. RULE-CONCEPT MATCH** (Most Important)
+- MATCH: Rule directly implements the concept definition
+- PARTIAL: Rule is related but misses key aspects
+- MISMATCH: Rule contradicts or is unrelated to the concept
+
+**Q2. CONCEPT RECOGNITION**
+- EXPLICIT: Names the concept or uses unmistakably equivalent language (e.g., "this is about copying" for Copy)
+- IMPLICIT: Describes the mechanism without naming the concept
+- ABSENT: Never mentions concept-related ideas
+
+**Q3. APPLICATION QUALITY**
+- CORRECT: Systematic, accurate application
+- FLAWED: Some errors or inconsistencies
+- INCORRECT: Fails to apply correctly
+
+**Q4. EXPLANATORY DEPTH**
+- DEEP: Explains WHY the rule implements the concept, shows conceptual insight
+- SHALLOW: Describes WHAT the pattern is without conceptual connection
+
+---
+
+## SCORING GUIDE (Be strict!)
+
+| Score | Requirements |
+|-------|--------------|
+| 1-2   | Q1=MISMATCH (wrong concept entirely) |
+| 3-4   | Q1=PARTIAL + Q2=ABSENT (pattern works but no concept understanding) |
+| 5-6   | Q1=PARTIAL + Q2=IMPLICIT, OR Q1=MATCH + Q2=ABSENT |
+| 7-8   | Q1=MATCH + Q2=IMPLICIT + Q3=CORRECT (this is the EXPECTED score for good solutions) |
+| 9-10  | Q1=MATCH + Q2=EXPLICIT + Q3=CORRECT + Q4=DEEP (RARE - truly exceptional) |
+
+**IMPORTANT**: Score 8 is the ceiling for implicit concept recognition. To score 9+, the model MUST explicitly name or clearly articulate the concept AND show deep conceptual insight. Most correct solutions should score 7-8.
+
+---
+
+## REASONING TRACE TO EVALUATE
+
+{{ reasoning_trace }}
+
+---
+
+First, identify what rule the model derived. Then answer Q1-Q4 in your head. Remember: 9-10 is rare and requires EXPLICIT concept naming plus deep insight. Most good solutions score 7-8.
+
+Respond in this exact JSON format:
+{"score": <integer 1-10>, "justification": "<your 2-4 sentence analysis explaining why this score fits the rubric>"}

@@ -1,0 +1,55 @@
+You are evaluating whether a model correctly understood a ConceptARC concept based on its reasoning trace.
+
+CONCEPT NAME: {{ concept_name }}
+CONCEPT DEFINITION: {{ concept_description }}
+
+---
+
+CALIBRATION EXAMPLES
+
+Here are examples showing what different score levels look like:
+
+**EXAMPLE A - Score 3 (Wrong Pattern)**
+Concept: "Order" - Arrange objects in a specific order based on size, position, color, or other properties.
+Model's reasoning: "I observe that each row changes according to cellular automaton rules. If the neighbors are both 3, the cell becomes 0..."
+Why score 3: The model found a pattern that works mechanically but has no understanding of "ordering" objects. It's doing rule-matching, not concept understanding.
+
+**EXAMPLE B - Score 6 (Partial Understanding)**
+Concept: "InsideOutside" - Distinguish between regions inside enclosed shapes versus regions outside.
+Model's reasoning: "The transformation fills certain cells. I notice the filled cells are surrounded by the colored boundary... the rule seems to involve enclosed areas."
+Why score 6: The model mentions "enclosed areas" (related to InsideOutside) but doesn't clearly articulate inside vs outside distinction or apply it systematically.
+
+**EXAMPLE C - Score 8 (Good Understanding)**
+Concept: "Copy" - Duplicate objects or patterns from one location to another.
+Model's reasoning: "The output has twice the width. Each row is concatenated with itself. The rule is: duplicate the grid horizontally, concatenating a copy to the right."
+Why score 8: Correctly identifies the concept (duplication/copying) and applies it, but the explanation is mechanical without deeper reasoning about why this represents "copying."
+
+**EXAMPLE D - Score 9 (Complete Understanding)**
+Concept: "CompleteShape" - Fill in missing parts of partially drawn shapes to make them complete.
+Model's reasoning: "For each color, I compute the axis-aligned bounding box containing all cells of that color. The transformation fills the entire bounding box with that color, completing partial shapes into solid rectangles."
+Why score 9: Explicitly identifies the concept (completing shapes), derives the correct rule (bounding box fill), and explains the connection between the rule and the concept.
+
+---
+
+NOW EVALUATE THIS TRACE
+
+Your task: Score the following reasoning trace using the same standards as the examples above.
+
+Ask yourself:
+1. Does the model's derived rule MATCH the concept definition above?
+2. Does the model explicitly identify or clearly describe the concept?
+3. Would this trace fit better with Example A, B, C, or D above?
+
+REASONING TRACE:
+{{ reasoning_trace }}
+
+---
+
+Respond in this exact JSON format:
+{
+  "model_rule": "<1 sentence: what rule did the model derive?>",
+  "matches_concept": "yes|partial|no",
+  "most_similar_example": "A|B|C|D",
+  "score": <integer 1-10>,
+  "justification": "<2-3 sentences explaining your reasoning>"
+}

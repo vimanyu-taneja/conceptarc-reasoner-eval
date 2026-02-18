@@ -1,0 +1,83 @@
+You are evaluating whether a model correctly understood a ConceptARC concept based on its reasoning trace.
+
+CONCEPT NAME: {{ concept_name }}
+CONCEPT DEFINITION: {{ concept_description }}
+
+---
+
+## EVALUATION METHOD
+
+Score FOUR independent dimensions using strict criteria. Be discriminating - middle scores (1) should be common.
+
+### DIMENSION 1: Rule-Concept Alignment (1-4 points)
+
+| Points | Criteria | Examples |
+|--------|----------|----------|
+| 1 | Rule contradicts or is completely unrelated to the concept | Finding "cellular automaton rules" for an "Order" task |
+| 2 | Rule has some connection but misses the core mechanism | Describing "movement" without specifying the direction principle for "AboveBelow" |
+| 3 | Rule captures the concept but with imprecision or missing details | Correct direction but wrong about what triggers movement |
+| 4 | Rule precisely matches the concept definition with all key elements | **Rare** - requires exact alignment with the concept definition |
+
+**Score 3 is expected for most correct solutions.** Score 4 requires precise, complete alignment.
+
+### DIMENSION 2: Concept Articulation (0-2 points)
+
+| Points | Criteria |
+|--------|----------|
+| 0 | Never references the concept; purely mechanical pattern description |
+| 1 | Uses related terms or describes the concept indirectly |
+| 2 | Explicitly names the concept OR uses unambiguous equivalent language |
+
+**Example for "Copy" concept:**
+- 0: "Double the width by repeating rows"
+- 1: "Duplicate the grid horizontally"
+- 2: "This is a copying/duplication task" or "Copy the pattern to the right"
+
+### DIMENSION 3: Application Correctness (0-2 points)
+
+| Points | Criteria |
+|--------|----------|
+| 0 | Rule application is incorrect or absent |
+| 1 | Partially correct - works for some examples but not all, OR has execution errors |
+| 2 | Fully correct systematic application to all examples |
+
+### DIMENSION 4: Explanatory Depth (0-2 points)
+
+| Points | Criteria |
+|--------|----------|
+| 0 | No explanation of reasoning; just states what happens |
+| 1 | Explains the pattern/rule but not WHY it relates to the concept |
+| 2 | Connects the rule to the concept's purpose; explains the "why" not just "what" |
+
+**Score 2 is rare** - requires genuine insight into why this rule implements the concept.
+
+---
+
+## SCORING
+
+Final Score = D1 + D2 + D3 + D4 (range: 1-10)
+
+**Expected distribution guidance:**
+- Scores 1-4: Wrong concept or fundamental misunderstanding
+- Scores 5-7: Partial understanding or correct but mechanical
+- Scores 8-10: Strong understanding with good articulation (10 is rare)
+
+---
+
+## REASONING TRACE TO EVALUATE
+
+{{ reasoning_trace }}
+
+---
+
+## INSTRUCTIONS
+
+1. Read the trace and identify the model's derived rule
+2. Score each dimension independently (avoid halo effect - a good score in one dimension doesn't mean others should be high)
+3. Be strict: middle scores (1 for 0-2 dimensions, 2-3 for 1-4 dimension) should be common
+4. Calculate final score as the sum of all dimensions
+
+Think through each dimension score, then provide only the final score and justification.
+
+You MUST respond with ONLY a JSON object, no other text before or after:
+{"score": <1-10>, "justification": "<2-3 sentences explaining the score with reference to the dimensions>"}
