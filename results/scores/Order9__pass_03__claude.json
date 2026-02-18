@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "Order9",
+  "pass_num": 3,
+  "concept": "Order",
+  "score": 8,
+  "justification": "The model correctly identified and articulated the core concept of 'Order' by recognizing that the transformation involves sorting runs of 3s in descending order by length while preserving the order of 0-run separators (D1: 3/4 - rule is precise but could be more explicitly framed as 'ordering by size'). The model explicitly named the ordering mechanism and its relationship to run lengths (D2: 2/2 - clear articulation of the sorting principle). The systematic application to all training examples and test cases was executed correctly with proper verification (D3: 2/2 - accurate reconstruction of outputs). The explanation connected the pattern to the underlying principle of rearranging based on size comparison (D4: 1/2 - explained the 'what' well but could have more explicitly connected to why 'ordering' is the conceptual framework).",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified and articulated the core concept of 'Order' by recognizing that the transformation involves sorting runs of 3s in descending order by length while preserving the order of 0-run separators (D1: 3/4 - rule is precise but could be more explicitly framed as 'ordering by size'). The model explicitly named the ordering mechanism and its relationship to run lengths (D2: 2/2 - clear articulation of the sorting principle). The systematic application to all training examples and test cases was executed correctly with proper verification (D3: 2/2 - accurate reconstruction of outputs). The explanation connected the pattern to the underlying principle of rearranging based on size comparison (D4: 1/2 - explained the 'what' well but could have more explicitly connected to why 'ordering' is the conceptual framework).\"\n}\n```",
+  "source_solver_output": "results/solves/Order9__pass_03.json",
+  "error": false,
+  "error_message": null
+}

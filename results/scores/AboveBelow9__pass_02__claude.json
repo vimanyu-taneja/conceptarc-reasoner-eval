@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "AboveBelow9",
+  "pass_num": 2,
+  "concept": "AboveBelow",
+  "score": 7,
+  "justification": "The model correctly identified the core rule: finding a complete horizontal line of uniform color and preserving everything above it while erasing everything below (D1: 3/4 - rule is accurate but lacks explicit connection to 'vertical position' language). The concept was articulated indirectly through pattern description rather than explicit reference to 'AboveBelow' (D2: 1/2 - related terms used but concept name not stated). Application was systematic and correct across all test cases (D3: 2/2 - properly applied separator logic). Explanation focused on 'what' the rule does rather than 'why' it relates to vertical spatial reasoning (D4: 1/2 - describes mechanism but not conceptual purpose). The reasoning demonstrates solid understanding but misses explicit conceptual framing.",
+  "raw_response": "```json\n{\n  \"score\": 7,\n  \"justification\": \"The model correctly identified the core rule: finding a complete horizontal line of uniform color and preserving everything above it while erasing everything below (D1: 3/4 - rule is accurate but lacks explicit connection to 'vertical position' language). The concept was articulated indirectly through pattern description rather than explicit reference to 'AboveBelow' (D2: 1/2 - related terms used but concept name not stated). Application was systematic and correct across all test cases (D3: 2/2 - properly applied separator logic). Explanation focused on 'what' the rule does rather than 'why' it relates to vertical spatial reasoning (D4: 1/2 - describes mechanism but not conceptual purpose). The reasoning demonstrates solid understanding but misses explicit conceptual framing.\"\n}\n```",
+  "source_solver_output": "results/solves/AboveBelow9__pass_02.json",
+  "error": false,
+  "error_message": null
+}

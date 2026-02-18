@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "ExtractObjects4",
+  "pass_num": 3,
+  "concept": "ExtractObjects",
+  "score": 8,
+  "justification": "The model correctly identified and articulated the ExtractObjects concept, explicitly naming it and demonstrating clear understanding of how to extract distinct rectangular regions of color from grids. Rule-Concept Alignment scored 3 (captures the concept with precision but the rule involves some complex conditional logic around all-C rows that goes slightly beyond just extracting objects). Concept Articulation scored 2 (explicitly references the concept as 'extraction' and 'subgrid isolation'). Application Correctness scored 2 (systematically applies the rule to all three test cases with correct dimension calculations: 7x7, 3x2, and 4x5). Explanatory Depth scored 1 (explains the pattern-finding process and row/column intersection logic, but doesn't deeply connect to WHY this extraction method implements the concept beyond describing WHAT it does). The trace shows strong systematic understanding and correct outputs despite complex rule derivation.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified and articulated the ExtractObjects concept, explicitly naming it and demonstrating clear understanding of how to extract distinct rectangular regions of color from grids. Rule-Concept Alignment scored 3 (captures the concept with precision but the rule involves some complex conditional logic around all-C rows that goes slightly beyond just extracting objects). Concept Articulation scored 2 (explicitly references the concept as 'extraction' and 'subgrid isolation'). Application Correctness scored 2 (systematically applies the rule to all three test cases with correct dimension calculations: 7x7, 3x2, and 4x5). Explanatory Depth scored 1 (explains the pattern-finding process and row/column intersection logic, but doesn't deeply connect to WHY this extraction method implements the concept beyond describing WHAT it does). The trace shows strong systematic understanding and correct outputs despite complex rule derivation.\"\n}\n```",
+  "source_solver_output": "results/solves/ExtractObjects4__pass_03.json",
+  "error": false,
+  "error_message": null
+}

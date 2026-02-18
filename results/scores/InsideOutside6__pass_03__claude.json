@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "InsideOutside6",
+  "pass_num": 3,
+  "concept": "InsideOutside",
+  "score": 2,
+  "justification": "The model never explicitly names or references the 'InsideOutside' concept and instead proposes a vague rule about 'minority color cells adjacent to outside background' determined through flood fill. While this approach has some logical structure, it misses the core concept definition entirely (D2: 0 points). The rule application is incomplete and speculative\u2014the model acknowledges uncertainty ('We'll go with that') and makes unverified claims about all minority cells being kept, which contradicts the training examples where some minority cells are removed (D3: 0 points). The reasoning is purely mechanical pattern-matching via flood fill without explaining why this relates to distinguishing inside/outside regions (D4: 0 points). The rule has minimal alignment with the concept definition of applying different rules to inside versus outside regions (D1: 2 points for partial logical structure).",
+  "raw_response": "```json\n{\n  \"score\": 2,\n  \"justification\": \"The model never explicitly names or references the 'InsideOutside' concept and instead proposes a vague rule about 'minority color cells adjacent to outside background' determined through flood fill. While this approach has some logical structure, it misses the core concept definition entirely (D2: 0 points). The rule application is incomplete and speculative\u2014the model acknowledges uncertainty ('We'll go with that') and makes unverified claims about all minority cells being kept, which contradicts the training examples where some minority cells are removed (D3: 0 points). The reasoning is purely mechanical pattern-matching via flood fill without explaining why this relates to distinguishing inside/outside regions (D4: 0 points). The rule has minimal alignment with the concept definition of applying different rules to inside versus outside regions (D1: 2 points for partial logical structure).\"\n}\n```",
+  "source_solver_output": "results/solves/InsideOutside6__pass_03.json",
+  "error": false,
+  "error_message": null
+}

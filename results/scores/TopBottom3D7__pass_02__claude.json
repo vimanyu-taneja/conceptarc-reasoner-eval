@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom3D7",
+  "pass_num": 2,
+  "concept": "TopBottom3D",
+  "score": 6,
+  "justification": "The model correctly identified and applied a clear rule: identify a color that appears only in specific columns (not all columns), then set all cells in those columns to that color. Rule-Concept Alignment scores 2/4 because while the rule is mechanical and precise, it doesn't explicitly reference the TopBottom3D concept of depth/layering\u2014the model never discusses what's 'in front' or 'behind,' treating this purely as a column-uniformization task. Concept Articulation scores 1/2 because the model never mentions TopBottom3D or depth-related language. Application Correctness scores 2/2 as the rule works systematically across all test cases. Explanatory Depth scores 1/2 because the model explains the pattern but not why this implements a 3D concept. The reasoning is mechanically sound but misses the conceptual framing entirely.",
+  "raw_response": "```json\n{\n  \"score\": 6,\n  \"justification\": \"The model correctly identified and applied a clear rule: identify a color that appears only in specific columns (not all columns), then set all cells in those columns to that color. Rule-Concept Alignment scores 2/4 because while the rule is mechanical and precise, it doesn't explicitly reference the TopBottom3D concept of depth/layering\u2014the model never discusses what's 'in front' or 'behind,' treating this purely as a column-uniformization task. Concept Articulation scores 1/2 because the model never mentions TopBottom3D or depth-related language. Application Correctness scores 2/2 as the rule works systematically across all test cases. Explanatory Depth scores 1/2 because the model explains the pattern but not why this implements a 3D concept. The reasoning is mechanically sound but misses the conceptual framing entirely.\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom3D7__pass_02.json",
+  "error": false,
+  "error_message": null
+}

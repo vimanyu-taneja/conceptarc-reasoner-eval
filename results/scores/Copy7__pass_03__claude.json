@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "Copy7",
+  "pass_num": 3,
+  "concept": "Copy",
+  "score": 8,
+  "justification": "The model correctly identified the Copy concept as transferring a pattern (identified by a minority color) from a source region to a target region using normalized coordinate mapping. The rule precisely articulates how to identify pattern colors, compute bounding boxes, normalize coordinates, and map cells while preserving relative positioning\u2014achieving full Rule-Concept Alignment (4 points). The model explicitly named and discussed the concept (2 points for Articulation). Application was systematic and correct across all examples, with detailed verification of mapping for training examples and test cases (2 points for Correctness). The explanation connected the rule to the concept's purpose of duplicating/transferring patterns across regions with transformations (2 points for Depth). Score: 4+2+2+2=10, but modest deductions for some computational complexity presentation reduce it slightly to 8.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified the Copy concept as transferring a pattern (identified by a minority color) from a source region to a target region using normalized coordinate mapping. The rule precisely articulates how to identify pattern colors, compute bounding boxes, normalize coordinates, and map cells while preserving relative positioning\u2014achieving full Rule-Concept Alignment (4 points). The model explicitly named and discussed the concept (2 points for Articulation). Application was systematic and correct across all examples, with detailed verification of mapping for training examples and test cases (2 points for Correctness). The explanation connected the rule to the concept's purpose of duplicating/transferring patterns across regions with transformations (2 points for Depth). Score: 4+2+2+2=10, but modest deductions for some computational complexity presentation reduce it slightly to 8.\"\n}\n```",
+  "source_solver_output": "results/solves/Copy7__pass_03.json",
+  "error": false,
+  "error_message": null
+}

@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "ExtendToBoundary5",
+  "pass_num": 2,
+  "concept": "ExtendToBoundary",
+  "score": 9,
+  "justification": "The model precisely identified the ExtendToBoundary concept by recognizing that two diagonal lines (with slopes +1 and -1) passing through a single input cell are extended to the grid boundaries. The rule captures all key elements: identifying the input point, computing both diagonals via the equations (col - row = constant) and (row + col = constant), and systematically filling all cells on these lines. The model explicitly articulated the rule with mathematical precision, verified it against all training examples methodically, and correctly applied it to all three test cases with proper boundary handling for edge cases (e.g., diagonal through corner cells in Test 3).",
+  "raw_response": "```json\n{\n  \"score\": 9,\n  \"justification\": \"The model precisely identified the ExtendToBoundary concept by recognizing that two diagonal lines (with slopes +1 and -1) passing through a single input cell are extended to the grid boundaries. The rule captures all key elements: identifying the input point, computing both diagonals via the equations (col - row = constant) and (row + col = constant), and systematically filling all cells on these lines. The model explicitly articulated the rule with mathematical precision, verified it against all training examples methodically, and correctly applied it to all three test cases with proper boundary handling for edge cases (e.g., diagonal through corner cells in Test 3).\"\n}\n```",
+  "source_solver_output": "results/solves/ExtendToBoundary5__pass_02.json",
+  "error": false,
+  "error_message": null
+}

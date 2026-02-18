@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "AboveBelow10",
+  "pass_num": 3,
+  "concept": "AboveBelow",
+  "score": 7,
+  "justification": "The model correctly identified the core concept: filling regions relative to a dividing line (row+col or row-col constants define lines, and cells on/below the line are filled). The rule precisely aligns with the AboveBelow concept of vertical position relative to a dividing line, though expressed through diagonal lines rather than explicit horizontal divisions (D1: 3/4). The model explicitly articulated the line-based filling rule and connected it to geometric positioning (D2: 2/2). Application was systematic and correct across all three test cases using the derived condition formulas (D3: 2/2). Explanatory depth connected the pattern to the geometric concept of 'below the line' but lacked deeper insight into why this particular filling strategy represents the underlying concept (D4: 1/2).",
+  "raw_response": "```json\n{\n  \"score\": 7,\n  \"justification\": \"The model correctly identified the core concept: filling regions relative to a dividing line (row+col or row-col constants define lines, and cells on/below the line are filled). The rule precisely aligns with the AboveBelow concept of vertical position relative to a dividing line, though expressed through diagonal lines rather than explicit horizontal divisions (D1: 3/4). The model explicitly articulated the line-based filling rule and connected it to geometric positioning (D2: 2/2). Application was systematic and correct across all three test cases using the derived condition formulas (D3: 2/2). Explanatory depth connected the pattern to the geometric concept of 'below the line' but lacked deeper insight into why this particular filling strategy represents the underlying concept (D4: 1/2).\"\n}\n```",
+  "source_solver_output": "results/solves/AboveBelow10__pass_03.json",
+  "error": false,
+  "error_message": null
+}

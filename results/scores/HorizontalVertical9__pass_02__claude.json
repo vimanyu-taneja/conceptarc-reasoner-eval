@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "HorizontalVertical9",
+  "pass_num": 2,
+  "concept": "HorizontalVertical",
+  "score": 7,
+  "justification": "The model correctly identified the core concept of distinguishing horizontal (\u21927) vs vertical (\u21924) line patterns, demonstrating strong Rule-Concept Alignment (3/4 - precise matching but with minor imprecision in edge-case handling). Concept Articulation is excellent (2/2) with explicit references to 'horizontal lines', 'vertical lines', and clear directional language. Application Correctness is fully correct (2/2), systematically applying the rule to all test examples without errors. Explanatory Depth is strong (2/2), connecting the pattern identification to the HorizontalVertical concept throughout. The trace shows systematic analysis of training examples, validates the rule consistency, and applies it methodically to all test inputs.",
+  "raw_response": "```json\n{\n  \"score\": 7,\n  \"justification\": \"The model correctly identified the core concept of distinguishing horizontal (\u21927) vs vertical (\u21924) line patterns, demonstrating strong Rule-Concept Alignment (3/4 - precise matching but with minor imprecision in edge-case handling). Concept Articulation is excellent (2/2) with explicit references to 'horizontal lines', 'vertical lines', and clear directional language. Application Correctness is fully correct (2/2), systematically applying the rule to all test examples without errors. Explanatory Depth is strong (2/2), connecting the pattern identification to the HorizontalVertical concept throughout. The trace shows systematic analysis of training examples, validates the rule consistency, and applies it methodically to all test inputs.\"\n}\n```",
+  "source_solver_output": "results/solves/HorizontalVertical9__pass_02.json",
+  "error": false,
+  "error_message": null
+}

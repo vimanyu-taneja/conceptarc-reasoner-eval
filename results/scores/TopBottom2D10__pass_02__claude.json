@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom2D10",
+  "pass_num": 2,
+  "concept": "TopBottom2D",
+  "score": 8,
+  "justification": "The model correctly identified and articulated the core rule: identifying horizontal bands of identical non-zero patterns and swapping the topmost with the bottommost band while preserving middle bands. The reasoning demonstrates strong conceptual alignment with TopBottom2D (D1: 3/4 - precise rule matching but lacks explicit mention of 'flat 2D object' framing). The model explicitly discusses bands, vertical stacking, and positional swapping, showing clear articulation (D2: 2/2). Application to all three test cases appears systematic and correct, with proper handling of height differences and background rows (D3: 2/2). Explanatory depth connects the transformation mechanism to why bands swap vertically (D4: 1/2 - explains the 'what' well but could strengthen the conceptual 'why' regarding occlusion or layering from a 2D perspective).",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified and articulated the core rule: identifying horizontal bands of identical non-zero patterns and swapping the topmost with the bottommost band while preserving middle bands. The reasoning demonstrates strong conceptual alignment with TopBottom2D (D1: 3/4 - precise rule matching but lacks explicit mention of 'flat 2D object' framing). The model explicitly discusses bands, vertical stacking, and positional swapping, showing clear articulation (D2: 2/2). Application to all three test cases appears systematic and correct, with proper handling of height differences and background rows (D3: 2/2). Explanatory depth connects the transformation mechanism to why bands swap vertically (D4: 1/2 - explains the 'what' well but could strengthen the conceptual 'why' regarding occlusion or layering from a 2D perspective).\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom2D10__pass_02.json",
+  "error": false,
+  "error_message": null
+}

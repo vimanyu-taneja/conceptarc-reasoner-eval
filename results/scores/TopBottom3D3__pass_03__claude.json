@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom3D3",
+  "pass_num": 3,
+  "concept": "TopBottom3D",
+  "score": 3,
+  "justification": "The model derived a mechanically correct rule (identify boundary/separator colors via column span, then expand boundary color per-row from leftmost to rightmost occurrence) and applied it systematically to all test cases, but never explicitly referenced the TopBottom3D concept of 3D depth, occlusion, or front/behind relationships. The reasoning treats this as a pure 2D color-filling task without any mention of spatial layering or depth perception that defines the concept.",
+  "raw_response": "```json\n{\n  \"score\": 3,\n  \"justification\": \"The model derived a mechanically correct rule (identify boundary/separator colors via column span, then expand boundary color per-row from leftmost to rightmost occurrence) and applied it systematically to all test cases, but never explicitly referenced the TopBottom3D concept of 3D depth, occlusion, or front/behind relationships. The reasoning treats this as a pure 2D color-filling task without any mention of spatial layering or depth perception that defines the concept.\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom3D3__pass_03.json",
+  "error": false,
+  "error_message": null
+}

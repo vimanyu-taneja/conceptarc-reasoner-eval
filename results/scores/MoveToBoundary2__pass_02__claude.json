@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "MoveToBoundary2",
+  "pass_num": 2,
+  "concept": "MoveToBoundary",
+  "score": 8,
+  "justification": "The model demonstrates strong understanding of the MoveToBoundary concept by correctly identifying that objects move toward grid edges based on their orientation: vertical objects fall down, horizontal objects slide right. The rule is precisely articulated with explicit mention of directional movement toward boundaries, systematic application across all three training examples with accurate verification, and clear explanation of why components move in their respective directions. The only minor limitation is that the model doesn't explicitly name 'MoveToBoundary' by that exact term, though the concept articulation is unambiguous and equivalent.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model demonstrates strong understanding of the MoveToBoundary concept by correctly identifying that objects move toward grid edges based on their orientation: vertical objects fall down, horizontal objects slide right. The rule is precisely articulated with explicit mention of directional movement toward boundaries, systematic application across all three training examples with accurate verification, and clear explanation of why components move in their respective directions. The only minor limitation is that the model doesn't explicitly name 'MoveToBoundary' by that exact term, though the concept articulation is unambiguous and equivalent.\"\n}\n```",
+  "source_solver_output": "results/solves/MoveToBoundary2__pass_02.json",
+  "error": false,
+  "error_message": null
+}

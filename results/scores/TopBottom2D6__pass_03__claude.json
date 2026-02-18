@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom2D6",
+  "pass_num": 3,
+  "concept": "TopBottom2D",
+  "score": 3,
+  "justification": "The model derived a rule about selecting and extracting patterns based on vertical position (max row), which is mechanically correct for the training examples but shows no evidence of understanding the TopBottom2D concept. The trace never mentions 'top/bottom' spatial reasoning, layering, occlusion, or 2D depth relationships\u2014the core of the concept. While the rule application is systematic and produces correct outputs, the underlying mechanism (selecting by lowest row) is unrelated to how top and bottom parts interact or hide each other. The articulation is purely procedural (connected components, bounding rectangles) without any reference to the concept itself.",
+  "raw_response": "```json\n{\n  \"score\": 3,\n  \"justification\": \"The model derived a rule about selecting and extracting patterns based on vertical position (max row), which is mechanically correct for the training examples but shows no evidence of understanding the TopBottom2D concept. The trace never mentions 'top/bottom' spatial reasoning, layering, occlusion, or 2D depth relationships\u2014the core of the concept. While the rule application is systematic and produces correct outputs, the underlying mechanism (selecting by lowest row) is unrelated to how top and bottom parts interact or hide each other. The articulation is purely procedural (connected components, bounding rectangles) without any reference to the concept itself.\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom2D6__pass_03.json",
+  "error": false,
+  "error_message": null
+}

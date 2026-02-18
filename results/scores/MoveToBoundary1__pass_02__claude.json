@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "MoveToBoundary1",
+  "pass_num": 2,
+  "concept": "MoveToBoundary",
+  "score": 8,
+  "justification": "The model correctly identified and articulated the core concept: objects (1's) move toward a boundary (wall of 2's) until adjacent to it. Rule-Concept Alignment (3/4): The derived rule precisely captures the movement mechanism and boundary detection, though lacks minor nuance about detecting wall orientation. Concept Articulation (2/2): The model explicitly references 'boundary/wall' and clearly describes the movement-to-adjacent-position pattern. Application Correctness (2/2): The rule is systematically and correctly applied to all three test cases with accurate coordinate calculations. Explanatory Depth (1/2): The model explains the 'what' (movement, adjacency, direction) but provides limited insight into why this implements a boundary-movement concept beyond mechanical pattern description.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified and articulated the core concept: objects (1's) move toward a boundary (wall of 2's) until adjacent to it. Rule-Concept Alignment (3/4): The derived rule precisely captures the movement mechanism and boundary detection, though lacks minor nuance about detecting wall orientation. Concept Articulation (2/2): The model explicitly references 'boundary/wall' and clearly describes the movement-to-adjacent-position pattern. Application Correctness (2/2): The rule is systematically and correctly applied to all three test cases with accurate coordinate calculations. Explanatory Depth (1/2): The model explains the 'what' (movement, adjacency, direction) but provides limited insight into why this implements a boundary-movement concept beyond mechanical pattern description.\"\n}\n```",
+  "source_solver_output": "results/solves/MoveToBoundary1__pass_02.json",
+  "error": false,
+  "error_message": null
+}

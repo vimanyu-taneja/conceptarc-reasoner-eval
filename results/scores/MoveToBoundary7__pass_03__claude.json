@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "MoveToBoundary7",
+  "pass_num": 3,
+  "concept": "MoveToBoundary",
+  "score": 8,
+  "justification": "The model correctly identified the MoveToBoundary concept and articulated it clearly, demonstrating strong rule-concept alignment (D1: 3-4 points). The rule was explicitly named and consistently applied across all three test cases with correct translations computed for each (D2: 2, D3: 2). The model showed good explanatory depth by connecting movements to achieving adjacency between objects (D4: 1-2). The only limitation is the assumption about 8-connectivity for object detection in test2, which wasn't explicitly validated against training examples, preventing a perfect score.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified the MoveToBoundary concept and articulated it clearly, demonstrating strong rule-concept alignment (D1: 3-4 points). The rule was explicitly named and consistently applied across all three test cases with correct translations computed for each (D2: 2, D3: 2). The model showed good explanatory depth by connecting movements to achieving adjacency between objects (D4: 1-2). The only limitation is the assumption about 8-connectivity for object detection in test2, which wasn't explicitly validated against training examples, preventing a perfect score.\"\n}\n```",
+  "source_solver_output": "results/solves/MoveToBoundary7__pass_03.json",
+  "error": false,
+  "error_message": null
+}

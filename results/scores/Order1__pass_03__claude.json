@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "Order1",
+  "pass_num": 3,
+  "concept": "Order",
+  "score": 8,
+  "justification": "The model demonstrates strong understanding of the Order concept by correctly identifying that objects must be rearranged by size along a consistent axis. It properly extracted the sorting rule (ascending by width/height depending on arrangement direction), implemented directional placement logic with separators, and applied it consistently across test cases. The reasoning shows explicit connection between the rule and the concept of ordering/arranging objects, with clear articulation of the sorting and placement mechanism. Minor imprecision exists in the formal specification of which dimension (width vs. height vs. area) determines size in all cases, but the core conceptual application is sound and systematic.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model demonstrates strong understanding of the Order concept by correctly identifying that objects must be rearranged by size along a consistent axis. It properly extracted the sorting rule (ascending by width/height depending on arrangement direction), implemented directional placement logic with separators, and applied it consistently across test cases. The reasoning shows explicit connection between the rule and the concept of ordering/arranging objects, with clear articulation of the sorting and placement mechanism. Minor imprecision exists in the formal specification of which dimension (width vs. height vs. area) determines size in all cases, but the core conceptual application is sound and systematic.\"\n}\n```",
+  "source_solver_output": "results/solves/Order1__pass_03.json",
+  "error": false,
+  "error_message": null
+}

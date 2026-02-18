@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "SameDifferent4",
+  "pass_num": 2,
+  "concept": "SameDifferent",
+  "score": 8,
+  "justification": "The model correctly identified and articulated the SameDifferent concept by detecting straight line segments of different orientations (horizontal, vertical, diagonal) and applying a filtering rule based on the most frequent orientation. The rule application was systematic and accurate across all three test cases, with proper line identification and transformation. The explanation demonstrated clear understanding of why the concept applies (comparing line orientations to determine which to keep), though the articulation could have been more explicit about naming the concept as 'identifying same/different' properties of lines.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified and articulated the SameDifferent concept by detecting straight line segments of different orientations (horizontal, vertical, diagonal) and applying a filtering rule based on the most frequent orientation. The rule application was systematic and accurate across all three test cases, with proper line identification and transformation. The explanation demonstrated clear understanding of why the concept applies (comparing line orientations to determine which to keep), though the articulation could have been more explicit about naming the concept as 'identifying same/different' properties of lines.\"\n}\n```",
+  "source_solver_output": "results/solves/SameDifferent4__pass_02.json",
+  "error": false,
+  "error_message": null
+}

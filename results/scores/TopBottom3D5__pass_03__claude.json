@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom3D5",
+  "pass_num": 3,
+  "concept": "TopBottom3D",
+  "score": 4,
+  "justification": "The model derived a mechanical rule based on bounding box ratios and component selection (D1: 2/4 - rule connects to concept but lacks depth about 3D perspective/layering), showed no explicit articulation of the TopBottom3D concept (D2: 0/2 - never mentions depth, layering, or 3D spatial reasoning), demonstrated partial correctness by consistently applying the rule across examples (D3: 1/2 - works mechanically but doesn't validate outputs against the training shapes), and provided no explanation of why this rule relates to 3D object depth or occlusion (D4: 0/2 - purely mechanical pattern matching without connecting to the concept's purpose).",
+  "raw_response": "```json\n{\n  \"score\": 4,\n  \"justification\": \"The model derived a mechanical rule based on bounding box ratios and component selection (D1: 2/4 - rule connects to concept but lacks depth about 3D perspective/layering), showed no explicit articulation of the TopBottom3D concept (D2: 0/2 - never mentions depth, layering, or 3D spatial reasoning), demonstrated partial correctness by consistently applying the rule across examples (D3: 1/2 - works mechanically but doesn't validate outputs against the training shapes), and provided no explanation of why this rule relates to 3D object depth or occlusion (D4: 0/2 - purely mechanical pattern matching without connecting to the concept's purpose).\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom3D5__pass_03.json",
+  "error": false,
+  "error_message": null
+}

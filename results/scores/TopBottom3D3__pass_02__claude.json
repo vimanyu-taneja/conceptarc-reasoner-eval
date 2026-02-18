@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom3D3",
+  "pass_num": 2,
+  "concept": "TopBottom3D",
+  "score": 6,
+  "justification": "The model correctly identified a sophisticated rule involving connected components, identifying an 'outer color' based on extreme column positions, and filling rows conditionally. However, the articulation lacks explicit reference to the TopBottom3D concept (0/2 on D2), and the rule description, while mostly accurate, contains some imprecision about connectivity and component identification (3/4 on D1). Application to test cases appears correct (2/2 on D3), but explanatory depth doesn't connect the geometric manipulation to 3D depth perception concepts (1/2 on D4).",
+  "raw_response": "```json\n{\n  \"score\": 6,\n  \"justification\": \"The model correctly identified a sophisticated rule involving connected components, identifying an 'outer color' based on extreme column positions, and filling rows conditionally. However, the articulation lacks explicit reference to the TopBottom3D concept (0/2 on D2), and the rule description, while mostly accurate, contains some imprecision about connectivity and component identification (3/4 on D1). Application to test cases appears correct (2/2 on D3), but explanatory depth doesn't connect the geometric manipulation to 3D depth perception concepts (1/2 on D4).\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom3D3__pass_02.json",
+  "error": false,
+  "error_message": null
+}

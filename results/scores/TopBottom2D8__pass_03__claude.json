@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom2D8",
+  "pass_num": 3,
+  "concept": "TopBottom2D",
+  "score": 2,
+  "justification": "The model's derived rule (find the last non-zero cell in row-major order and recolor all non-zero cells to that color) is completely unrelated to the TopBottom2D concept, which requires reasoning about how top and bottom parts/shapes interact or hide each other from one side. The trace contains zero references to the concept, applies a mechanical color-replacement pattern, and shows no understanding of spatial layering, occlusion, or depth relationships. While the rule derivation may be mechanically sound for the given examples, it fundamentally misses the intended concept.",
+  "raw_response": "```json\n{\n  \"score\": 2,\n  \"justification\": \"The model's derived rule (find the last non-zero cell in row-major order and recolor all non-zero cells to that color) is completely unrelated to the TopBottom2D concept, which requires reasoning about how top and bottom parts/shapes interact or hide each other from one side. The trace contains zero references to the concept, applies a mechanical color-replacement pattern, and shows no understanding of spatial layering, occlusion, or depth relationships. While the rule derivation may be mechanically sound for the given examples, it fundamentally misses the intended concept.\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom2D8__pass_03.json",
+  "error": false,
+  "error_message": null
+}

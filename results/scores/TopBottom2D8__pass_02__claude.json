@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom2D8",
+  "pass_num": 2,
+  "concept": "TopBottom2D",
+  "score": 8,
+  "justification": "The model correctly identified and articulated the TopBottom2D concept: shapes at the top/middle of the grid are recolored to match the color of the shape at the bottom. The rule was precisely applied\u2014finding the lowest row with non-zero cells, extracting its color as the target, then systematically recoloring all non-zero cells. The model demonstrated strong alignment (D1: 4 points) with explicit concept articulation using spatial reasoning language (D2: 2 points), fully correct application across all three test cases (D3: 2 points), and clear explanation connecting spatial position to the transformation mechanism (D4: 2 points). The only minor limitation is that the explanation could have been more concise in articulating the exact definition of 'flat object' interaction, though the spatial reasoning about top/bottom parts was sound.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified and articulated the TopBottom2D concept: shapes at the top/middle of the grid are recolored to match the color of the shape at the bottom. The rule was precisely applied\u2014finding the lowest row with non-zero cells, extracting its color as the target, then systematically recoloring all non-zero cells. The model demonstrated strong alignment (D1: 4 points) with explicit concept articulation using spatial reasoning language (D2: 2 points), fully correct application across all three test cases (D3: 2 points), and clear explanation connecting spatial position to the transformation mechanism (D4: 2 points). The only minor limitation is that the explanation could have been more concise in articulating the exact definition of 'flat object' interaction, though the spatial reasoning about top/bottom parts was sound.\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom2D8__pass_02.json",
+  "error": false,
+  "error_message": null
+}

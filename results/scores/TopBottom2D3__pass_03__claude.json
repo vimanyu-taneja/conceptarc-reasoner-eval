@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom2D3",
+  "pass_num": 3,
+  "concept": "TopBottom2D",
+  "score": 2,
+  "justification": "The model completely misunderstood the TopBottom2D concept. Rather than analyzing how top and bottom parts of shapes interact or hide each other from one side (a layering/occlusion concept), the model derived a rule about changing the topmost row of connected components to color 2. This rule is unrelated to the core concept of Top-Bottom 2D spatial relationships and occlusion. D1=1 (rule contradicts the concept), D2=0 (never references TopBottom2D or related layering/occlusion ideas), D3=0 (rule application is mechanically correct for the derived pattern but irrelevant to the actual concept), D4=0 (no explanation connecting to the concept's purpose of understanding top-bottom interactions).",
+  "raw_response": "```json\n{\n  \"score\": 2,\n  \"justification\": \"The model completely misunderstood the TopBottom2D concept. Rather than analyzing how top and bottom parts of shapes interact or hide each other from one side (a layering/occlusion concept), the model derived a rule about changing the topmost row of connected components to color 2. This rule is unrelated to the core concept of Top-Bottom 2D spatial relationships and occlusion. D1=1 (rule contradicts the concept), D2=0 (never references TopBottom2D or related layering/occlusion ideas), D3=0 (rule application is mechanically correct for the derived pattern but irrelevant to the actual concept), D4=0 (no explanation connecting to the concept's purpose of understanding top-bottom interactions).\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom2D3__pass_03.json",
+  "error": false,
+  "error_message": null
+}

@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "CleanUp9",
+  "pass_num": 2,
+  "concept": "CleanUp",
+  "score": 8,
+  "justification": "The model correctly identified and articulated the CleanUp concept as removing noise/artifacts to preserve the main structure (the dominant-color rectangle). The rule was precisely derived: find the most frequent non-zero color, identify rows/columns with \u22652 occurrences of it, compute the bounding rectangle, and draw only its hollow border while setting all other cells to 0. This demonstrates strong understanding of noise removal (scattered colors become background) and structure preservation (the rectangle outline is extracted and cleaned). The systematic application to all examples and test cases was executed correctly, with all three outputs properly constructed according to the derived rule.",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified and articulated the CleanUp concept as removing noise/artifacts to preserve the main structure (the dominant-color rectangle). The rule was precisely derived: find the most frequent non-zero color, identify rows/columns with \u22652 occurrences of it, compute the bounding rectangle, and draw only its hollow border while setting all other cells to 0. This demonstrates strong understanding of noise removal (scattered colors become background) and structure preservation (the rectangle outline is extracted and cleaned). The systematic application to all examples and test cases was executed correctly, with all three outputs properly constructed according to the derived rule.\"\n}\n```",
+  "source_solver_output": "results/solves/CleanUp9__pass_02.json",
+  "error": false,
+  "error_message": null
+}

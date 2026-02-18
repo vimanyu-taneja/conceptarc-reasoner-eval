@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "TopBottom2D6",
+  "pass_num": 2,
+  "concept": "TopBottom2D",
+  "score": 3,
+  "justification": "The model derived a rule about extracting the 'bottommost connected component' based on maximum row index, which is mechanically correct for the training examples but shows no explicit connection to the TopBottom2D concept of reasoning about how top and bottom parts interact or hide each other. The rule was articulated clearly and applied correctly to test cases (Dimension 3: 2/2), but the concept articulation completely misses TopBottom2D terminology - the model never references top/bottom interactions, occlusion, or layering (Dimension 2: 0/2). The rule captures a spatial property (Dimension 1: 2/4) but lacks the depth explaining why this relates to top/bottom relationships (Dimension 4: 0/2).",
+  "raw_response": "```json\n{\n  \"score\": 3,\n  \"justification\": \"The model derived a rule about extracting the 'bottommost connected component' based on maximum row index, which is mechanically correct for the training examples but shows no explicit connection to the TopBottom2D concept of reasoning about how top and bottom parts interact or hide each other. The rule was articulated clearly and applied correctly to test cases (Dimension 3: 2/2), but the concept articulation completely misses TopBottom2D terminology - the model never references top/bottom interactions, occlusion, or layering (Dimension 2: 0/2). The rule captures a spatial property (Dimension 1: 2/4) but lacks the depth explaining why this relates to top/bottom relationships (Dimension 4: 0/2).\"\n}\n```",
+  "source_solver_output": "results/solves/TopBottom2D6__pass_02.json",
+  "error": false,
+  "error_message": null
+}

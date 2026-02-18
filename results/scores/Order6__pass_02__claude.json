@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "Order6",
+  "pass_num": 2,
+  "concept": "Order",
+  "score": 8,
+  "justification": "The model correctly identified and articulated the 'Order' concept as sorting objects by area and stacking them vertically without gaps (D2=2: explicitly described the ordering and sorting). The rule precisely captures the concept mechanism with comprehensive detail including bounding box handling and relative position preservation (D1=4: exact alignment with concept definition). The model demonstrated systematic application across all three test inputs with step-by-step verification against training examples (D3=2: fully correct implementation). The explanation clearly connected the sorting mechanism to the concept's purpose of arranging objects by size property (D4=2: explained both what and why).",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified and articulated the 'Order' concept as sorting objects by area and stacking them vertically without gaps (D2=2: explicitly described the ordering and sorting). The rule precisely captures the concept mechanism with comprehensive detail including bounding box handling and relative position preservation (D1=4: exact alignment with concept definition). The model demonstrated systematic application across all three test inputs with step-by-step verification against training examples (D3=2: fully correct implementation). The explanation clearly connected the sorting mechanism to the concept's purpose of arranging objects by size property (D4=2: explained both what and why).\"\n}\n```",
+  "source_solver_output": "results/solves/Order6__pass_02.json",
+  "error": false,
+  "error_message": null
+}

@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "CleanUp8",
+  "pass_num": 2,
+  "concept": "CleanUp",
+  "score": 8,
+  "justification": "The model correctly identified and articulated the CleanUp concept as partitioning the grid into 2x2 tiles and filling tiles where a non-zero color appears at least 3 times, removing all other artifacts. (D1: 4/4 - Rule precisely matches concept definition; D2: 2/2 - Explicitly frames this as identifying and regularizing patterns; D3: 2/2 - Systematically applies rule to all test cases with correct outputs; D4: 0/2 - Focuses on mechanical execution without explaining why this rule implements the cleanup concept).",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model correctly identified and articulated the CleanUp concept as partitioning the grid into 2x2 tiles and filling tiles where a non-zero color appears at least 3 times, removing all other artifacts. (D1: 4/4 - Rule precisely matches concept definition; D2: 2/2 - Explicitly frames this as identifying and regularizing patterns; D3: 2/2 - Systematically applies rule to all test cases with correct outputs; D4: 0/2 - Focuses on mechanical execution without explaining why this rule implements the cleanup concept).\"\n}\n```",
+  "source_solver_output": "results/solves/CleanUp8__pass_02.json",
+  "error": false,
+  "error_message": null
+}

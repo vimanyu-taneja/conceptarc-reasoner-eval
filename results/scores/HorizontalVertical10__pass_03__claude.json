@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "HorizontalVertical10",
+  "pass_num": 3,
+  "concept": "HorizontalVertical",
+  "score": 6,
+  "justification": "The model demonstrates partial understanding of the HorizontalVertical concept by correctly identifying that stripe orientation (horizontal vs. vertical) determines whether to add a column or row of 8's. However, the concept articulation is indirect (never explicitly names 'horizontal' or 'vertical' orientation), and the reasoning lacks explicit connection between stripe orientation and the directional principle. The rule application appears systematic and correct for the three test cases, but the explanation focuses on pattern mechanics rather than why orientation determines line direction.",
+  "raw_response": "```json\n{\n  \"score\": 6,\n  \"justification\": \"The model demonstrates partial understanding of the HorizontalVertical concept by correctly identifying that stripe orientation (horizontal vs. vertical) determines whether to add a column or row of 8's. However, the concept articulation is indirect (never explicitly names 'horizontal' or 'vertical' orientation), and the reasoning lacks explicit connection between stripe orientation and the directional principle. The rule application appears systematic and correct for the three test cases, but the explanation focuses on pattern mechanics rather than why orientation determines line direction.\"\n}\n```",
+  "source_solver_output": "results/solves/HorizontalVertical10__pass_03.json",
+  "error": false,
+  "error_message": null
+}

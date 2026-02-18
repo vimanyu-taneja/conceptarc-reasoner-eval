@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "Copy10",
+  "pass_num": 3,
+  "concept": "Copy",
+  "score": 8,
+  "justification": "The model demonstrates strong conceptual understanding of the Copy concept, correctly identifying it as a duplication/placement task where framed patterns are replicated to align unframed instances of inner shapes. The reasoning explicitly articulates the copy mechanism ('take the framed object template...and place it so that the inner shapes align'), applies it systematically across all three test cases, and explains the underlying logic of pattern matching and alignment. The trace shows precise rule formulation (D1: 4 points - exact alignment with concept definition), explicit concept articulation using copy/duplication language (D2: 2 points), correct application to all examples (D3: 2 points), and genuine explanatory depth connecting the rule to the duplication purpose (D4: 2 points).",
+  "raw_response": "```json\n{\n  \"score\": 8,\n  \"justification\": \"The model demonstrates strong conceptual understanding of the Copy concept, correctly identifying it as a duplication/placement task where framed patterns are replicated to align unframed instances of inner shapes. The reasoning explicitly articulates the copy mechanism ('take the framed object template...and place it so that the inner shapes align'), applies it systematically across all three test cases, and explains the underlying logic of pattern matching and alignment. The trace shows precise rule formulation (D1: 4 points - exact alignment with concept definition), explicit concept articulation using copy/duplication language (D2: 2 points), correct application to all examples (D3: 2 points), and genuine explanatory depth connecting the rule to the duplication purpose (D4: 2 points).\"\n}\n```",
+  "source_solver_output": "results/solves/Copy10__pass_03.json",
+  "error": false,
+  "error_message": null
+}

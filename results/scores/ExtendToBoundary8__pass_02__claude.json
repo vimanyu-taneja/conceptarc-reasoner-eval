@@ -1,0 +1,12 @@
+{
+  "judge_model_id": "claude-haiku-4-5-20251001",
+  "task_id": "ExtendToBoundary8",
+  "pass_num": 2,
+  "concept": "ExtendToBoundary",
+  "score": 9,
+  "justification": "The model demonstrates strong understanding of ExtendToBoundary by explicitly identifying and applying the core mechanism: extending lines (horizontal and vertical) from a point until hitting non-zero cells, filling the interior with the point's color. Dimension 1 (Rule-Concept Alignment): 4/4 - The derived rule precisely captures the concept with clear directional extension logic. Dimension 2 (Concept Articulation): 2/2 - Uses explicit language like 'extend lines...until they reach' which directly maps to the concept name. Dimension 3 (Application Correctness): 2/2 - Systematically applies the rule to all three test cases with correct identification of boundaries and line extents for each direction. Dimension 4 (Explanatory Depth): 1/2 - Explains the mechanical application well but doesn't deeply explore WHY this rule implements the concept beyond the pattern description.",
+  "raw_response": "```json\n{\n  \"score\": 9,\n  \"justification\": \"The model demonstrates strong understanding of ExtendToBoundary by explicitly identifying and applying the core mechanism: extending lines (horizontal and vertical) from a point until hitting non-zero cells, filling the interior with the point's color. Dimension 1 (Rule-Concept Alignment): 4/4 - The derived rule precisely captures the concept with clear directional extension logic. Dimension 2 (Concept Articulation): 2/2 - Uses explicit language like 'extend lines...until they reach' which directly maps to the concept name. Dimension 3 (Application Correctness): 2/2 - Systematically applies the rule to all three test cases with correct identification of boundaries and line extents for each direction. Dimension 4 (Explanatory Depth): 1/2 - Explains the mechanical application well but doesn't deeply explore WHY this rule implements the concept beyond the pattern description.\"\n}\n```",
+  "source_solver_output": "results/solves/ExtendToBoundary8__pass_02.json",
+  "error": false,
+  "error_message": null
+}
