@@ -1,0 +1,429 @@
+\documentclass{article}
+\usepackage{iclr2026_conference,times}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\title{Right Answers, Wrong Reasons: Dissociating Understanding from Correctness in LLM Reasoning}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+
+\author{Vimanyu Taneja \& Soumya Banerjee \\
+Department of Computer Science and Technology\\
+University of Cambridge\\
+Cambridge, UK \\
+\texttt{\{vt298,sb2333\}@cam.ac.uk} \\
+}
+
+% \iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Accuracy is the standard metric for evaluating LLM reasoning, but it conflates two distinct capabilities: understanding the underlying concept and executing it correctly. We introduce a two-phase evaluation framework that separates these concerns. A solver model attempts ConceptARC tasks requiring inductive reasoning from examples. A separate judge model evaluates only the reasoning trace, scoring conceptual understanding independent of output correctness. Across 480 evaluations (160 tasks $\times$ 3 passes), we find 38\% show a mismatch: correct answers from flawed reasoning, or incorrect answers despite sound understanding. We analyze failure patterns across concept types, finding systematic weaknesses in spatial reasoning (Cohen's $d = 1.53$) and 34\% inconsistency across repeated attempts. Our results suggest accuracy alone significantly misrepresents reasoning capability, and different failure modes require different interventions.
+\end{abstract}
+
+\section{Introduction}
+
+When an LLM solves a reasoning problem correctly, did it actually understand the underlying logic? Standard benchmarks report accuracy, treating correct outputs as evidence of reasoning capability. But a model can arrive at correct answers through pattern matching, memorization, or lucky guesses, without genuine conceptual understanding. Conversely, a model might understand a concept perfectly but make execution errors that produce incorrect outputs.
+
+If we cannot distinguish understanding from correctness, we cannot diagnose \emph{why} models fail, design targeted improvements, or trust models in high-stakes applications where reasoning matters.
+
+We introduce a two-phase evaluation framework that measures understanding and correctness independently. Applied to ConceptARC \citep{moskvichev2023conceptarcbenchmarkevaluatingunderstanding}, a benchmark requiring induction of transformation rules from examples, we find that 38\% of evaluations show a mismatch between understanding and correctness. This has significant implications: accuracy alone would misclassify more than one-third of cases.
+
+Our contributions are: (1) a two-phase evaluation methodology separating reasoning quality from output correctness; (2) evidence that 38\% of evaluations show understanding-correctness mismatch; and (3) analysis of systematic failure patterns, including spatial reasoning weakness ($d = 1.53$), 34\% inconsistency across attempts, and longer reasoning traces correlating with failure.
+
+\section{Methodology}
+
+\subsection{Task: ConceptARC}
+
+ConceptARC \citep{moskvichev2023conceptarcbenchmarkevaluatingunderstanding} is a benchmark for abstract visual reasoning organized around 16 concepts (e.g., Copy, Center, InsideOutside). Each task provides 2--3 input-output grid examples demonstrating a transformation rule. The model must induce the rule and apply it to new test inputs. We use 160 tasks (10 per concept), requiring inductive reasoning and generalization to novel inputs. Appendix~\ref{app:concepts} lists all concepts with their descriptions.
+
+\subsection{Two-phase evaluation pipeline}
+
+Our evaluation separates reasoning quality from output correctness through two phases (Figure~\ref{fig:pipeline}).
+
+\begin{figure}[t]
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, draw, minimum width=2.2cm, minimum height=0.9cm, align=center, font=\small},
+    arrow/.style={-{Stealth}, thick}
+]
+    \node[box] (task) {ConceptARC\\Task};
+    \node[box, right=of task] (solver) {DeepSeek-V3.2\\(Solver)};
+    \node[box, right=of solver] (judge) {Claude Haiku 4.5\\(Judge)};
+
+    \node[below=0.6cm of solver, font=\small] (trace) {Reasoning trace};
+    \node[below=0.6cm of solver, yshift=-0.5cm, font=\small] (output) {+ Output};
+
+    \node[below=0.6cm of judge, font=\small] (score) {Score (1--10)};
+    \node[below=0.6cm of judge, yshift=-0.5cm, font=\small] (just) {+ Justification};
+
+    \draw[arrow] (task) -- (solver);
+    \draw[arrow] (solver) -- node[above, font=\scriptsize] {trace only} (judge);
+\end{tikzpicture}
+\end{center}
+\caption{Two-phase evaluation pipeline. The solver generates reasoning traces and outputs. The judge evaluates only the reasoning trace, blind to output correctness, producing a score and justification.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Phase 1: Solver.} DeepSeek-V3.2 in Thinking Mode \citep{deepseekai2025deepseekv32pushingfrontieropen} generates predictions with extended reasoning traces (chain-of-thought). We used \texttt{max\_tokens=64000} because initial runs with the default 32K limit resulted in 13 truncated responses (2.7\%) across 10 tasks and 6 concepts, with the CleanUp concept most affected.
+
+\textbf{Phase 2: Judge.} Claude Haiku 4.5 reads only the reasoning trace and concept name, not the output or whether it was correct. It produces a score (1--10) for conceptual understanding and a short justification explaining the rating.
+
+This separation allows us to detect correct answers from flawed reasoning, and incorrect answers despite sound reasoning.
+
+\subsection{Scoring prompt development}
+
+We iteratively refined the scoring rubric to distinguish genuine conceptual understanding from mechanical pattern descriptions. The final rubric scores four independent dimensions: (1) rule-concept alignment (whether the derived rule matches the concept), (2) concept articulation (whether the model explicitly names or describes the concept), (3) application correctness (whether the rule is applied systematically), and (4) explanatory depth (whether the model explains \emph{why} the rule works, not just what it does). The full prompts are provided in Appendix~\ref{app:prompts}.
+
+Scores converge to 7--9 for most evaluations, which is expected: the model grasps most concepts adequately. Lower scores (1--4) indicate clear conceptual failures. Perfect scores (10) are rare because flawless articulation is uncommon even for correct solutions. Figure~\ref{fig:score_dist} shows the score distribution, with a strong peak at 8 (47\%) and a secondary cluster at 2--3 (26\%) representing cases of poor reasoning. This bimodal pattern suggests the rubric successfully discriminates between adequate and inadequate understanding.
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.7\linewidth]{figures/fig2_score_dist.pdf}
+\end{center}
+\caption{Distribution of understanding scores. Scores cluster at 8 (47\%), with scores 2--3 well-populated for poor reasoning, indicating the rubric successfully discriminates.}
+\label{fig:score_dist}
+\end{figure}
+
+\subsection{Evaluation protocol}
+
+Each task was evaluated 3 times to reduce sampling variance. We define ``high understanding'' as score $\geq 5$, separating low understanding (1--4) from adequate understanding (5+). Total evaluations: 480 (160 tasks $\times$ 3 passes). Statistical comparisons use Welch's $t$-test and Cohen's $d$ for effect size.
+
+\section{Results}
+
+\subsection{The understanding-correctness gap}
+
+Figure~\ref{fig:quadrant} shows our central finding. We partition evaluations by correctness (correct/incorrect output) and understanding (score $\geq 5$ or $< 5$).
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.6\linewidth]{figures/fig1_quadrant.pdf}
+\end{center}
+\caption{Understanding vs.\ correctness. 38\% of evaluations show a mismatch: correct answers with low understanding (9\%) or incorrect answers with high understanding (29\%).}
+\label{fig:quadrant}
+\end{figure}
+
+The overall accuracy is 52.5\%, with a mean understanding score of 6.37. The correlation between understanding score and correctness is weak ($r = 0.24$), suggesting these measure partially distinct capabilities. Most importantly, the mismatch rate is 38\%: more than one-third of evaluations show a disconnect between understanding and correctness. The 9\% of cases with correct answers but low understanding represent potential ``lucky guesses'' or pattern matching without genuine comprehension. The 29\% with incorrect answers but high understanding represent execution failures despite sound reasoning. Accuracy alone would misclassify both categories.
+
+\subsubsection{Quadrant examples}
+
+To illustrate what each quadrant represents, we show the judge's justification for representative cases.
+
+\textbf{Correct + High Understanding} (ExtractObjects5, score 9): \emph{``The derived rule precisely captures the core mechanism: systematically identify maximal hollow squares, extract them as independent objects, and arrange them horizontally by column position. This directly implements the concept of identifying and isolating distinct objects.''}
+
+\textbf{Correct + Low Understanding} (TopBottom2D8, score 1): \emph{``The model completely failed to understand the TopBottom2D concept. The reasoning derives a rule about finding the last non-zero cell and recoloring, entirely unrelated to how shapes interact or hide each other on a 2D grid.''} This case produced a correct output despite fundamentally misunderstanding the task.
+
+\textbf{Incorrect + High Understanding} (CompleteShape1, score 6): \emph{``The model correctly identified the core concept of making shapes symmetric about a vertical axis and derived a plausible rule. It explicitly articulated the symmetry-based approach. However, the application reveals significant issues: the rule overgeneralizes by filling all zeros in boundary rows without properly restricting to the region between leftmost and rightmost non-zero cells (works for some cases but has execution errors).''} The model understood the concept but failed in execution.
+
+\textbf{Incorrect + Low Understanding} (TopBottom3D6, score 1): \emph{``The reasoning shows no understanding of the TopBottom3D concept. Instead, the model applies a completely unrelated rule about bounding boxes and aspect ratios, which has no connection to 3D perspective or depth layering.''}
+
+\subsection{Calibration}
+
+If understanding scores were perfectly calibrated, higher scores should correspond to higher accuracy. Figure~\ref{fig:calibration} tests this by showing accuracy at each score level. The relationship is weak and non-monotonic: score 7 has higher accuracy (73\%) than score 8 (59\%) or score 9 (65\%). This pattern suggests understanding and execution are partially independent skills. A model can understand a concept but fail to execute it correctly, or succeed through pattern matching without understanding.
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.7\linewidth]{figures/fig7_calibration.pdf}
+\end{center}
+\caption{Calibration: accuracy by understanding score. The relationship is non-monotonic; score 7 has higher accuracy than scores 8 or 9.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Concept-level analysis}
+
+Figure~\ref{fig:concept_scatter} shows accuracy vs.\ mean understanding score for each of the 16 concepts. If accuracy and understanding were equivalent, all points would lie along a diagonal. Instead, we observe substantial spread, with several notable patterns.
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.75\linewidth]{figures/fig3_concept_scatter.pdf}
+\end{center}
+\caption{Accuracy vs.\ understanding by concept. Notable patterns: TopBottom2D has high accuracy (67\%) but low understanding (3.6); Copy has high understanding (8.1) but middling accuracy (50\%).}
+\label{fig:concept_scatter}
+\end{figure}
+
+Concepts like ExtractObjects, Count, and ExtendToBoundary cluster in the upper-right, indicating the model genuinely learns these rules. Copy and MoveToBoundary appear in the upper-left region: high understanding but lower accuracy, suggesting execution errors despite sound reasoning. TopBottom2D is an outlier in the lower-right: high accuracy (67\%) but low understanding (3.6), indicating pattern matching without genuine comprehension. TopBottom3D, CleanUp, and InsideOutside cluster in the lower-left: the model neither understands nor succeeds at these concepts.
+
+\subsection{The 2D/3D gap}
+
+Concepts requiring reasoning about layering and occlusion (TopBottom2D, TopBottom3D) show dramatically lower understanding scores (Figure~\ref{fig:depth_gap}). The mean score for 2D/3D concepts is 3.55 compared to 6.77 for other concepts. This difference is highly significant ($t = 10.4$, $p < 10^{-22}$) with a large effect size (Cohen's $d = 1.53$).
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.55\linewidth]{figures/fig4_depth_gap.pdf}
+\end{center}
+\caption{2D/3D concepts show systematically lower understanding (mean 3.55 vs.\ 6.77, Cohen's $d = 1.53$).}
+\label{fig:depth_gap}
+\end{figure}
+
+\begin{table}[t]
+\caption{2D/3D reasoning gap}
+\label{tab:depth}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Group & Mean Score & $n$ \\
+\midrule
+Other concepts & 6.77 & 420 \\
+2D/3D concepts & 3.55 & 60 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+Welch's $t = 10.4$, $p < 10^{-22}$, Cohen's $d = 1.53$ (large effect)
+\end{table}
+
+This is not random variation but a systematic weakness. The model fails to reason about depth, layering, and occlusion even when it produces correct outputs (often through pattern matching). This suggests a fundamental limitation in how the model represents spatial relationships.
+
+\subsection{Failure patterns by category}
+
+To understand whether different types of concepts fail in different ways, we grouped the 16 concepts into five categories: 2D/3D (TopBottom2D, TopBottom3D), Spatial (AboveBelow, InsideOutside, Center), Comparison (FilledNotFilled, HorizontalVertical, SameDifferent), Transform (Copy, ExtendToBoundary, MoveToBoundary, CompleteShape), and Extraction (ExtractObjects, CleanUp, Count, Order).
+
+Figure~\ref{fig:category} breaks down the four quadrants by category. The patterns are striking. 2D/3D concepts have the highest rate of correct answers with low understanding (32\%), confirming that success on these tasks often comes from pattern matching rather than genuine comprehension. Transform concepts have the highest rate of incorrect answers with high understanding (40\%), indicating that the model understands these transformation rules but frequently makes execution errors. Extraction concepts show zero cases of correct answers with low understanding: when the model succeeds, it genuinely understood the task.
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/fig8_quadrant_by_category.pdf}
+\end{center}
+\caption{Quadrant distribution by concept category. 2D/3D concepts have the highest rate of correct answers with low understanding (32\%); Transform concepts have the highest rate of incorrect answers with high understanding (40\%).}
+\label{fig:category}
+\end{figure}
+
+\begin{table}[t]
+\caption{Quadrant distribution by concept category}
+\label{tab:category}
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Category & $n$ & Corr+High & Corr+Low & Incorr+High & Incorr+Low \\
+\midrule
+2D/3D & 60 & 15\% & 32\% & 13\% & 40\% \\
+Spatial & 90 & 39\% & 8\% & 33\% & 20\% \\
+Comparison & 90 & 46\% & 16\% & 18\% & 21\% \\
+Transform & 120 & 53\% & 2\% & 40\% & 5\% \\
+Extraction & 120 & 51\% & 0\% & 31\% & 18\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+These patterns suggest that different concept types require different interventions. Improving performance on 2D/3D concepts may require better spatial representations, while improving Transform concepts may require better execution verification.
+
+\subsection{Consistency across attempts}
+
+Each task was run 3 times. Figure~\ref{fig:consistency} shows how consistent the results are. Only 66\% of tasks are fully consistent (either 0/3 or 3/3 correct). The remaining 34\% produce different results across repeated attempts: the same input yields contradictory outputs depending on sampling.
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.65\linewidth]{figures/fig5_consistency.pdf}
+\end{center}
+\caption{Correctness consistency across 3 passes. 34\% of tasks are inconsistent (1/3 or 2/3 correct).}
+\label{fig:consistency}
+\end{figure}
+
+This inconsistency has practical implications. A single evaluation may not reflect the model's true capability on a task. It also suggests that reasoning is not deterministic even for tasks the model ``knows'' how to solve.
+
+\subsection{Reasoning trace analysis}
+
+Figure~\ref{fig:trace} shows reasoning trace length by correctness. Incorrect answers produce 70\% longer reasoning traces than correct answers (58k vs.\ 34k characters). This difference is highly significant ($t = -12.6$, $p < 10^{-31}$).
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.55\linewidth]{figures/fig6_trace_length.pdf}
+\end{center}
+\caption{Incorrect answers produce 70\% longer reasoning traces (58k vs.\ 34k chars, $p < 10^{-31}$).}
+\label{fig:trace}
+\end{figure}
+
+Extended deliberation correlates with failure, not success. When the model struggles, it produces verbose but unproductive reasoning. This has implications for inference-time compute scaling: more tokens do not necessarily lead to better reasoning.
+
+\section{Discussion}
+
+\subsection{Implications for evaluation}
+
+Accuracy alone is misleading. A 52.5\% accuracy score hides the fact that 9\% of correct answers come from flawed reasoning, and 29\% of incorrect answers come despite sound understanding. Benchmarks should consider reasoning process, not just output.
+
+\subsection{Different failures need different interventions}
+
+Our analysis suggests a taxonomy of failure modes. Cases with correct answers but low understanding (pattern matching) may benefit from requiring explanations or conceptual grounding. Cases with incorrect answers but high understanding (execution errors) may benefit from better verification and self-correction mechanisms. Systematic gaps like the 2D/3D weakness may require different representations or architectural changes rather than more training data.
+
+\subsection{Limitations}
+
+Our study has several limitations. We use a single judge model; multiple judges could provide inter-rater reliability. The rubric is inherently subjective: what counts as ``understanding'' is debatable. The score ceiling effect (clustering at 8) suggests finer discrimination may be possible with refined rubrics. Finally, results are specific to DeepSeek-V3.2 and may differ for other models.
+
+\section{Related Work}
+
+\textbf{ConceptARC.} \citet{moskvichev2023conceptarcbenchmarkevaluatingunderstanding} introduced ConceptARC as a benchmark for abstract visual reasoning, showing humans substantially outperform AI systems including GPT-4. Our work extends this by evaluating reasoning quality, not just accuracy.
+
+\textbf{ARC.} The Abstraction and Reasoning Corpus \citep{chollet2019measureintelligence} tests general fluid intelligence through novel reasoning tasks. ConceptARC organizes similar tasks around explicit concepts.
+
+\textbf{Process-based evaluation.} Prior work has emphasized evaluating reasoning traces rather than just outputs \citep{lightman2023letsverifystepstep, uesato2022solvingmathwordproblems}. Our two-phase approach operationalizes this for abstract reasoning.
+
+\textbf{Self-consistency.} \citet{wang2023selfconsistencyimproveschainthought} showed sampling multiple outputs improves reliability. Our consistency analysis (Figure~\ref{fig:consistency}) reveals 34\% of tasks produce contradictory results across attempts.
+
+\section{Conclusion}
+
+We introduced a two-phase evaluation framework that separates understanding from correctness in LLM reasoning. Applied to ConceptARC, we find a 38\% mismatch rate between understanding and correctness, systematic weakness in 2D/3D spatial reasoning (Cohen's $d = 1.53$), 34\% inconsistency across repeated attempts, longer reasoning correlating with failure rather than success, and different concept types failing in different ways that require different interventions.
+
+Accuracy is not understanding. Evaluation should consider reasoning process, not just output.
+
+\subsubsection*{Acknowledgments}
+
+[To be added in camera-ready version]
+
+\bibliography{references}
+\bibliographystyle{iclr2026_conference}
+
+\appendix
+
+\section{Concept Definitions}
+\label{app:concepts}
+
+The 16 ConceptARC concepts used in this study are defined as follows:
+
+\begin{itemize}
+\item \textbf{AboveBelow}: Identify and manipulate objects based on their vertical position relative to a horizontal dividing line.
+\item \textbf{Center}: Find or mark the center point of shapes or the grid.
+\item \textbf{CleanUp}: Remove noise, artifacts, or incomplete patterns from the grid while preserving the main structure or complete shapes.
+\item \textbf{CompleteShape}: Fill in missing parts of partially drawn shapes to make them complete and symmetric.
+\item \textbf{Copy}: Duplicate objects or patterns from one location to another within the grid, potentially with transformations.
+\item \textbf{Count}: Count objects, cells, or patterns and represent the count visually, often by filling cells or creating output grids sized by the count.
+\item \textbf{ExtendToBoundary}: Extend lines, shapes, or patterns until they reach the edge of the grid or another boundary.
+\item \textbf{ExtractObjects}: Identify and isolate distinct objects from the input grid, potentially outputting them separately or in a specific arrangement.
+\item \textbf{FilledNotFilled}: Distinguish between filled (solid) and unfilled (hollow) shapes.
+\item \textbf{HorizontalVertical}: Distinguish between horizontal (landscape) and vertical (portrait) lines, patterns, or orientations.
+\item \textbf{InsideOutside}: Distinguish between regions inside enclosed shapes versus regions outside, applying different rules to each.
+\item \textbf{MoveToBoundary}: Move objects from their current position to a boundary edge of the grid or another boundary.
+\item \textbf{Order}: Arrange objects in a specific order based on size, position, color, or other properties.
+\item \textbf{SameDifferent}: Identify objects that are the same or different from each other and apply transformations based on this classification.
+\item \textbf{TopBottom2D}: See the grid as a flat object. Reason about how top and bottom parts and shapes interact or hide each other from one side.
+\item \textbf{TopBottom3D}: See the grid as objects with depth. Decide what is in front, behind or hidden when shapes interact from a 3D perspective.
+\end{itemize}
+
+\section{Prompts}
+\label{app:prompts}
+
+\subsection{Solver Prompts}
+
+\textbf{System prompt:}
+\begin{quote}
+\small
+You are DeepSeek-Reasoner, an advanced AI specialized in abstract reasoning tasks. You excel at pattern recognition, spatial reasoning, and inferring transformation rules from examples.
+
+When solving ConceptARC tasks:
+\begin{enumerate}
+\item Analyze each training example carefully
+\item Identify patterns, regularities, and the transformation rule
+\item Explain your reasoning step by step
+\item Apply the rule to produce the output
+\end{enumerate}
+
+Always provide your final answer as valid JSON with an \texttt{"outputs"} key.
+\end{quote}
+
+\textbf{User prompt template:}
+\begin{quote}
+\small
+You are solving a ConceptARC task. ConceptARC tasks involve 2D grids of colored cells (represented as integers 0--9, where 0 is typically the background).
+
+You are given training input/output grid pairs that demonstrate a transformation rule. Your task is to:
+\begin{enumerate}
+\item Carefully analyze the training examples to infer the transformation rule
+\item Apply the same rule to the test input(s) to produce the output(s)
+\end{enumerate}
+
+Think step-by-step in detail. Consider:
+\begin{itemize}
+\item What changes between input and output?
+\item Are there patterns based on color, position, shape, or other properties?
+\item What is the underlying concept or rule?
+\end{itemize}
+
+\texttt{TRAINING EXAMPLES:}\\
+\texttt{[Examples provided here]}
+
+\texttt{TEST INPUT:}\\
+\texttt{[Test input provided here]}
+
+After your reasoning, you MUST output your final answer as a JSON object with an \texttt{"outputs"} key containing a list of output grids.
+\end{quote}
+
+\subsection{Judge Prompts}
+
+\textbf{System prompt:}
+\begin{quote}
+\small
+You are a precise evaluator of conceptual understanding in AI reasoning traces. Your task is to assess how well a model understood and applied a specific concept, independent of whether it got the final answer correct.
+
+Be objective and base your evaluation solely on the reasoning trace provided. Look for:
+\begin{itemize}
+\item Explicit mentions of the concept or related ideas
+\item Correct application of the concept in reasoning
+\item Evidence of understanding vs.\ lucky guessing
+\end{itemize}
+
+Always respond with valid JSON containing \texttt{"score"} and \texttt{"justification"} keys.
+\end{quote}
+
+\textbf{User prompt template:}
+\begin{quote}
+\small
+You are evaluating whether a model correctly understood a ConceptARC concept based on its reasoning trace.
+
+\texttt{CONCEPT NAME: [Concept name]}\\
+\texttt{CONCEPT DEFINITION: [Description from Appendix A]}
+
+\textbf{Evaluation Method.} Score four independent dimensions using strict criteria. Be discriminating.
+
+\textbf{Dimension 1: Rule-Concept Alignment (1--4 points)}
+\begin{itemize}
+\item \textbf{1}: Rule contradicts or is completely unrelated to the concept
+\item \textbf{2}: Rule has some connection but misses the core mechanism
+\item \textbf{3}: Rule captures the concept but with imprecision or missing details
+\item \textbf{4}: Rule precisely matches the concept definition with all key elements (rare)
+\end{itemize}
+
+\textbf{Dimension 2: Concept Articulation (0--2 points)}
+\begin{itemize}
+\item \textbf{0}: Never references the concept; purely mechanical pattern description
+\item \textbf{1}: Uses related terms or describes the concept indirectly
+\item \textbf{2}: Explicitly names the concept or uses unambiguous equivalent language
+\end{itemize}
+
+\textbf{Dimension 3: Application Correctness (0--2 points)}
+\begin{itemize}
+\item \textbf{0}: Rule application is incorrect or absent
+\item \textbf{1}: Partially correct; works for some examples but not all, or has execution errors
+\item \textbf{2}: Fully correct systematic application to all examples
+\end{itemize}
+
+\textbf{Dimension 4: Explanatory Depth (0--2 points)}
+\begin{itemize}
+\item \textbf{0}: No explanation of reasoning; just states what happens
+\item \textbf{1}: Explains the pattern/rule but not why it relates to the concept
+\item \textbf{2}: Connects the rule to the concept's purpose; explains the ``why'' not just ``what'' (rare)
+\end{itemize}
+
+\textbf{Scoring.} Final Score = D1 + D2 + D3 + D4 (range: 1--10). Expected distribution: 1--4 = wrong concept or fundamental misunderstanding; 5--7 = partial understanding or correct but mechanical; 8--10 = strong understanding with good articulation (10 is rare).
+
+\texttt{REASONING TRACE: [Trace provided here]}
+
+Respond with only a JSON object:\\
+\texttt{\{"score": <1-10>, "justification": "<2-3 sentences explaining the score>"\}}
+\end{quote}
+
+\end{document}
