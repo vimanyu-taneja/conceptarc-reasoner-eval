@@ -40,3 +40,13 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
