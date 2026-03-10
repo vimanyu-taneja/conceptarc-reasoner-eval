@@ -9,7 +9,7 @@
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning}
 
-\title{Correctness Without Concepts? Evaluating LLM Reasoning Beyond Anthropocentric Taxonomies}
+\title{Right Answers, Wrong Reasons: Dissociating Understanding from Correctness in LLM Reasoning}
 
 % Authors must not appear in the submitted version. They should be hidden
 % as long as the \iclrfinalcopy macro remains commented out below.
@@ -22,7 +22,7 @@ Cambridge, UK \\
 \texttt{\{vt329,sb2333\}@cam.ac.uk} \\
 }
 
-% \iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
 
 \newcommand{\fix}{\marginpar{FIX}}
 \newcommand{\new}{\marginpar{NEW}}
@@ -32,7 +32,7 @@ Cambridge, UK \\
 \maketitle
 
 \begin{abstract}
-Accuracy is the standard metric for evaluating LLM reasoning, but it conflates two distinct capabilities: understanding the underlying concept and executing it correctly. We introduce a two-phase evaluation framework that separates these concerns. A solver model attempts ConceptARC tasks requiring inductive reasoning from examples. A separate judge model evaluates only the reasoning trace, scoring conceptual understanding independent of output correctness. Across 480 evaluations (160 tasks $\times$ 3 passes), we find 38\% show a mismatch: correct answers from flawed reasoning, or incorrect answers despite sound understanding. We analyze failure patterns across concept types, finding systematic weaknesses in spatial reasoning (Cohen's $d = 1.53$) and 34\% inconsistency across repeated attempts. Our results suggest accuracy alone significantly misrepresents reasoning capability, and different failure modes require different interventions. Finally, we note a key caveat: the concepts used in benchmarks like ConceptARC are human-defined and anthropocentric, while the internal abstractions LLMs use to reason may be very different. This motivates interpreting ``concept understanding'' scores as alignment with benchmark taxonomies, rather than a universal measure of conceptual structure.
+Accuracy is the standard metric for evaluating LLM reasoning, but it conflates two distinct capabilities: understanding the underlying concept and executing it correctly. We introduce a two-phase evaluation framework that separates these concerns. A solver model attempts ConceptARC tasks requiring inductive reasoning from examples. A separate judge model evaluates only the reasoning trace, scoring conceptual understanding independent of output correctness. Across 480 evaluations (160 tasks $\times$ 3 passes), we find 38\% show a mismatch: correct answers from flawed reasoning, or incorrect answers despite sound understanding. We analyze failure patterns across concept types, finding systematic weaknesses in spatial reasoning (Cohen's $d = 1.53$) and 34\% inconsistency across repeated attempts. Our results suggest accuracy alone significantly misrepresents reasoning capability, and different failure modes require different interventions.
 \end{abstract}
 
 \section{Introduction}
@@ -43,13 +43,13 @@ If we cannot distinguish understanding from correctness, we cannot diagnose \emp
 
 We introduce a two-phase evaluation framework that measures understanding and correctness independently. Applied to ConceptARC \citep{moskvichev2023conceptarcbenchmarkevaluatingunderstanding}, a benchmark requiring induction of transformation rules from examples, we find that 38\% of evaluations show a mismatch between understanding and correctness. This has significant implications: accuracy alone would misclassify more than one-third of cases.
 
-Our contributions are: (1) a two-phase evaluation methodology separating reasoning quality from output correctness; (2) evidence that 38\% of evaluations show understanding-correctness mismatch; and (3) analysis of systematic failure patterns, including spatial reasoning weakness ($d = 1.53$), 34\% inconsistency across attempts, and longer reasoning traces correlating with failure.
+Our contributions are: (1) a two-phase evaluation methodology separating reasoning quality from output correctness; (2) evidence that 38\% of evaluations show understanding-correctness mismatch; and (3) analysis of systematic failure patterns, including spatial reasoning weakness ($d = 1.53$), 34\% inconsistency across attempts, and longer reasoning traces correlating with failure. Code and results are available at \url{https://github.com/vimanyu-taneja/conceptarc-reasoner-eval}.
 
 \section{Methodology}
 
 \subsection{Task: ConceptARC}
 
-ConceptARC \citep{moskvichev2023conceptarcbenchmarkevaluatingunderstanding} is a benchmark for abstract visual reasoning organized around 16 concepts (e.g., Copy, Center, InsideOutside). Each task provides 2--3 input-output grid examples demonstrating a transformation rule. The model must induce the rule and apply it to new test inputs. We use 160 tasks (10 per concept), requiring inductive reasoning and generalization to novel inputs. Appendix~\ref{app:concepts} lists all concepts with their descriptions.
+ConceptARC \citep{moskvichev2023conceptarcbenchmarkevaluatingunderstanding} is a benchmark for abstract visual reasoning organized around 16 concepts (e.g., Copy, Center, InsideOutside). Each task provides 2--3 input-output grid examples demonstrating a transformation rule. The model must induce the rule and apply it to new test inputs. We use 160 tasks (10 per concept), requiring inductive reasoning and generalization to novel inputs. Appendix~\ref{app:concepts} lists all concepts with their descriptions, and Appendix~\ref{app:tasks} shows example tasks from each concept.
 
 \subsection{Two-phase evaluation pipeline}
 
@@ -152,7 +152,7 @@ Figure~\ref{fig:concept_scatter} shows accuracy vs.\ mean understanding score fo
 \begin{center}
 \includegraphics[width=0.75\linewidth]{figures/fig3_concept_scatter.pdf}
 \end{center}
-\caption{Accuracy vs.\ understanding by concept. Notable patterns: TopBottom2D has high accuracy (67\%) but low understanding (3.6); Copy has high understanding (8.1) but middling accuracy (50\%).}
+\caption{Accuracy vs.\ understanding by concept. Notable patterns: TopBottom2D has high accuracy (67\%) but low understanding (3.6); Copy has high understanding (8.1) but only 50\% accuracy.}
 \label{fig:concept_scatter}
 \end{figure}
 
@@ -281,47 +281,12 @@ We introduced a two-phase evaluation framework that separates understanding from
 
 Accuracy is not understanding. Evaluation should consider reasoning process, not just output.
 
-We also emphasize a broader interpretability caveat: ConceptARC's concept taxonomy is human-designed, and our judge rubric operationalizes ``understanding'' as alignment with those human-defined categories. An LLM may arrive at correct solutions via different internal abstractions that do not cleanly map onto the benchmark's concept names, especially if its latent representations carve up the space in a non-anthropocentric way. As a result, low concept-alignment scores should be interpreted as misalignment with ConceptARC's definitions, not necessarily an absence of useful underlying structure.
+\section*{Acknowledgments}
 
-We also emphasize a broader interpretability caveat: ConceptARC's concept taxonomy is human-designed, and our judge rubric operationalizes ``understanding'' as alignment with those human-defined categories. An LLM may arrive at correct solutions via different internal abstractions that do not cleanly map onto the benchmark's concept names, especially if its latent representations carve up the space in a non-anthropocentric way. As a result, low concept-alignment scores should be interpreted as misalignment with ConceptARC's definitions, not necessarily an absence of useful underlying structure.
-
-\subsection{There may be a spectrum of reasoning in LLMs}
-
-Reasoning and intelligence may lie on a spectrum. It is possible that reasoning in LLMs lies somewhere along this spectrum. \textit{Reasoning might look very different in machines and humans}. The word reasoning comes loaded with many assumptions: it is a metaphor and unfortunately these metaphors are used repeatedly in the field of AI \cite{mitchell_metaphor}. We need new words (neologisms) for such emergent phenomenon in artificial intelligent systems. % We even should come up with a new phrase instead of artificial intelligence.
-
-
-\subsection{Alternative views and responses}
-Two plausible critiques deserve acknowledgement. (1) \emph{Convergence hypothesis}: with richer embodiment and data, machines will converge to human-like reasoning. \textit{Response}: while embodiment narrows the gap, it need not yield human-like internal representations; distinct but effective solutions may persist. (2) \emph{Anthropocentric evaluations are useful}: human-like tasks remain important. \textit{Response}: we concur but argue for complementing anthropocentric benchmarks with evaluations that exploit machine strengths and probe conceptual robustness.
-
-Another alternative view asserts that human intelligence and reasoning should remain the gold standard for defining and evaluating machine intelligence. This position is often implicit in benchmarks like ARC, which are designed to test AI systems on tasks that are meant to reflect human cognitive abilities. Proponents argue that the ultimate goal of AI research should be to replicate and surpass human cognitive skills in a way that aligns closely with human definitions of intelligence, as this ensures practical utility in domains like healthcare, education, and governance.
-
-\textit{Response.} While anthropocentric definitions have practical utility, they risk constraining our understanding of intelligence to human-specific parameters \citep{halfdan2024}. This ignores the potential for machines to exhibit forms of intelligence that humans cannot. Such a narrow focus may lead to inefficient or misguided approaches to AI development, as it prioritizes mimicking human cognition rather than leveraging the unique strengths of machines. \textit{By redefining intelligence to include machine-specific capabilities, we can create benchmarks and evaluation criteria that account for the distinct ways in which machines operate, fostering innovation beyond anthropocentric constraints}. ARC itself could be adapted to include tasks that explore non-human-centric reasoning, thus broadening the scope of what we consider ``intelligent". 
-
-
-The current situation with AI benchmarks is depicted in Figure \ref{ai_benchmark}, where a human is asking a seal, a penguin, a dog and a shark to climb up a tree. This ignores the fact that intelligence is task-specific: organisms have evolved over millions of years to solve tasks that are suited for the kind of environment they find themselves in. This frequently involves tradeoffs: a penguin will trade-off flight and efficient locomotion on land for swimming efficiently under water. A human (and other primates) have evolved to walk efficiently on land at the expense of not being able to fly.
-
-Intelligence varies depending on the task and appears in multiple forms: \textit{recognising this can enhance our understanding of the diverse intelligences present in animals, humans, and machines, and aid in developing improved benchmarks for machines}.
-
-
-\begin{figure}[ht]
-\vskip 0.2in
-\begin{center}
-\centerline{\includegraphics[width=0.7\columnwidth]{ai_image_benchmark.eps}}
-\caption{Our current benchmarks for AI are very anthropocentric. It is similar to a situation illustrated here, where a human is asking a seal, a penguin, a dog and a shark to all climb a tree. The implication is that each organism has its own strengths which have been honed through millions of years of evolution to solve certain tasks that are specific to the environment it lives in. Image generated using DALL-E. }
-\label{ai_benchmark}
-\end{center}
-\vskip -0.2in
-\end{figure}
-
-
-%\subsubsection*{Acknowledgments}
-
-%[To be added in camera-ready version]
+This research was supported by the Accelerate Programme for Scientific Discovery at the University of Cambridge. The programme is funded by Schmidt Sciences.
 
 \bibliography{references}
 \bibliographystyle{iclr2026_conference}
-
-\newpage
 
 \appendix
 
@@ -457,8 +422,7 @@ You are evaluating whether a model correctly understood a ConceptARC concept bas
 
 \texttt{REASONING TRACE: [Trace provided here]}
 
-Respond with only a JSON object:\\
-\texttt{\{"score": <1-10>, "justification": "<2-3 sentences explaining the score>"\}}
+Respond with only a JSON object with keys \texttt{"score"} (1--10) and \texttt{"justification"} (2--3 sentences explaining the score).
 \end{quote}
 
 \section{Task Illustrations}
